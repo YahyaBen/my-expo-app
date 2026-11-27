@@ -61,6 +61,7 @@ import {
   type ComponentId,
 } from './component-catalog';
 import { FormExamples } from './form-examples';
+import { OnboardingExamples } from './onboarding-examples';
 import { DropdownMenuExample, PopoverExample } from './overlay-examples';
 import type { PhotoLayout } from './photo-examples';
 import { SliderExamples } from './slider-examples';
@@ -418,6 +419,8 @@ function ComponentExample({ id, title }: Readonly<{ id: ComponentId; title: stri
         return <PopoverExample width={width} />;
       case 'bottom-sheet':
         return <BottomSheetExamples />;
+      case 'onboarding':
+        return <OnboardingExamples />;
       case 'alert':
         return (
           <ButtonContent

@@ -1,6 +1,5 @@
 {
   "onboarding": {
-    "tour": "Visite guidée",
     "step": "Étape {{current}} sur {{total}}",
     "skip": "Passer",
     "next": "Continuer",
@@ -288,16 +287,16 @@
     "themeTransition": "Transition du thème",
     "transitions": {
       "circular": "Circulaire",
-      "xbox": "Intro Xbox"
+      "xbox": "Intro Xbox",
+      "bloom": "Bloom"
     },
     "appIcon": "Icône de l’application",
-    "appIconRed": "Rouge",
     "appIconHint": "Balayez pour choisir une icône, puis touchez Appliquer.",
     "appIconApply": "Appliquer",
     "appIconCurrent": "C’est votre icône actuelle.",
     "appIconUnavailable": "Le changement d’icône est indisponible pour le moment.",
     "appIconFailed": "Impossible de changer l’icône. Réessayez.",
-    "appIconPending": "Le changement précédent est toujours en attente. Touchez Appliquer pour réessayer.",
+    "appIconPending": "L’icône changera lorsque vous quitterez l’application.",
     "socialNotifications": "Notifications sociales",
     "chat": "Chat",
     "chatDescription": "Messages directs, messages de groupe et invitations de groupe.",
@@ -932,6 +931,7 @@
       "login": "Une page de connexion avec Google ou email et mot de passe.",
       "register": "Une page d’inscription avec Google ou un formulaire email et mot de passe.",
       "launch-screen": "Un écran de lancement présente l’app pendant sa préparation. Touchez le bouton pour voir l’animation de sortie de la marque.",
+      "onboarding": "Essayez la présentation de l’app en trois étapes.",
       "otp-bottom-sheet": "Une feuille de vérification recueille un code à six chiffres. Ouvrez-la et saisissez 123456 pour essayer la vérification locale.",
       "verification-code-face": "La saisie du code associe six chiffres à un personnage animé. Saisissez 123456 pour réussir ou un autre code pour afficher une erreur."
     },
@@ -1244,6 +1244,7 @@
       "login": "Connexion",
       "register": "Inscription",
       "launch-screen": "Écran de lancement",
+      "onboarding": "Visite guidée",
       "otp-bottom-sheet": "Panneau de vérification",
       "verification-code-face": "Visage de vérification"
     }

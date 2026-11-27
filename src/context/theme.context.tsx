@@ -18,10 +18,10 @@ const TRANSITION_STORAGE_KEY = 'appAppearanceTransition';
 let preferencePersistence = Promise.resolve();
 
 export type ColorSchemePreference = AppColorScheme | 'system';
-export type AppearanceTransitionStyle = 'circular' | 'xbox';
+export type AppearanceTransitionStyle = 'circular' | 'xbox' | 'bloom';
 
 function isAppearanceTransitionStyle(value: unknown): value is AppearanceTransitionStyle {
-  return value === 'circular' || value === 'xbox';
+  return value === 'circular' || value === 'xbox' || value === 'bloom';
 }
 
 function isColorSchemePreference(value: unknown): value is ColorSchemePreference {

@@ -16,8 +16,16 @@ const brandSchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
   scheme: z.string().regex(/^[a-z][a-z0-9+.-]*$/),
   icon: asset,
-  lightIcon: asset.optional(),
-  redIcon: asset.optional(),
+  alternateIcons: z
+    .partialRecord(
+      z.enum(['dark', 'light', 'red', 'green', 'yellow']),
+      z.strictObject({
+        image: asset,
+        foregroundImage: asset.optional(),
+        backgroundColor: color.optional(),
+      }),
+    )
+    .default({}),
   presentation: z.strictObject({
     palette: z.enum(['bloom', 'ux', 'system']),
     launch: z.enum(['minimal', 'branded']),
@@ -33,8 +41,6 @@ const brandSchema = z.strictObject({
     package: z.string().regex(/^[a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z][a-zA-Z0-9_]*)+$/),
     versionCode: z.number().int().min(1).max(2_100_000_000),
     icon: asset.optional(),
-    lightIconForeground: asset.optional(),
-    redIconForeground: asset.optional(),
     adaptiveIcon: z
       .strictObject({
         backgroundColor: color,
@@ -46,6 +52,7 @@ const brandSchema = z.strictObject({
   }),
   splash: z.strictObject({
     image: asset,
+    darkImage: asset.optional(),
     backgroundColor: color,
     darkBackgroundColor: color,
   }),
@@ -138,8 +145,12 @@ function resolveBrand(env = process.env) {
   brand.android.googleServicesFile = integration.googleServicesFile || undefined;
 
   requireAsset(brand.icon, 'icon');
-  if (brand.lightIcon) requireAsset(brand.lightIcon, 'lightIcon');
-  if (brand.redIcon) requireAsset(brand.redIcon, 'redIcon');
+  for (const [name, { image, foregroundImage }] of Object.entries(brand.alternateIcons)) {
+    requireAsset(image, `alternateIcons.${name}.image`);
+    if (foregroundImage) {
+      requireAsset(foregroundImage, `alternateIcons.${name}.foregroundImage`);
+    }
+  }
   if (brand.ios.icon) {
     const iconFile = brand.ios.icon.endsWith('.icon')
       ? `${brand.ios.icon}/icon.json`
@@ -147,13 +158,8 @@ function resolveBrand(env = process.env) {
     requireAsset(iconFile, 'ios.icon');
   }
   if (brand.android.icon) requireAsset(brand.android.icon, 'android.icon');
-  if (brand.android.lightIconForeground) {
-    requireAsset(brand.android.lightIconForeground, 'android.lightIconForeground');
-  }
-  if (brand.android.redIconForeground) {
-    requireAsset(brand.android.redIconForeground, 'android.redIconForeground');
-  }
   requireAsset(brand.splash.image, 'splash.image');
+  if (brand.splash.darkImage) requireAsset(brand.splash.darkImage, 'splash.darkImage');
   const headingFont = assets.headingFonts[brand.presentation.headingFont];
   const launchArtwork = assets.launchArtworks[brand.presentation.launchArtwork];
   if (headingFont.file) requireAsset(headingFont.file, 'presentation.headingFont');

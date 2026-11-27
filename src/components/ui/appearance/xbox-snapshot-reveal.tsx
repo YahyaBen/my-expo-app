@@ -10,11 +10,12 @@ import {
   type SharedValue,
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { createXboxArtwork } from './xbox-artwork';
+import { createLogoArtwork, type RevealLogo } from './xbox-artwork';
 import { XboxIntro } from './xbox-intro';
 
-/** Xbox artwork masks the previous snapshot while the next theme remains live beneath it. */
+/** The logo masks the previous snapshot while the next theme remains live beneath it. */
 export function XboxSnapshotReveal({
+  logo,
   width,
   height,
   sourceScheme,
@@ -22,6 +23,7 @@ export function XboxSnapshotReveal({
   onCovered,
   onComplete,
 }: Readonly<{
+  logo: RevealLogo;
   width: number;
   height: number;
   sourceScheme: 'light' | 'dark';
@@ -34,7 +36,7 @@ export function XboxSnapshotReveal({
   const background = sourceScheme === 'light' ? '#FFFFFF' : '#000000';
   const foreground = sourceScheme === 'light' ? '#000000' : '#FFFFFF';
   // Artwork belongs to this reveal; resize cancellation creates a fresh model.
-  const [artwork] = useState(() => createXboxArtwork(width, height));
+  const [artwork] = useState(() => createLogoArtwork(width, height, logo));
   const duration = 2_000;
 
   useEffect(() => {

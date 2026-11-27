@@ -60,6 +60,7 @@ export const componentCategories = [
       'login',
       'register',
       'launch-screen',
+      'onboarding',
       'otp-bottom-sheet',
       'verification-code-face',
     ],
@@ -97,6 +98,7 @@ const icons: Partial<Record<ComponentId, IconName>> = {
   auth: { ios: 'lock', android: 'lock' },
   login: { ios: 'person.crop.circle', android: 'login' },
   register: { ios: 'person.badge.plus', android: 'person_add' },
+  onboarding: { ios: 'safari', android: 'explore' },
 };
 
 export const componentCatalog = componentCategories.flatMap(({ id: category, components }) =>

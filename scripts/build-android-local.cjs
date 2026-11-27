@@ -17,6 +17,32 @@ const { values } = parseArgs({
   },
 });
 
+function advanceAndroidReleaseVersion(logDirectory) {
+  const appConfig = path.join(projectRoot, 'config', 'app.js');
+  const source = fs.readFileSync(appConfig, 'utf8');
+  const versionField = /^( *version: ['"])(\d+\.\d+\.)(\d+)(['"],)/m;
+  const codeField = /^( *versionCode: )(\d+)(,)/m;
+  const version = source.match(versionField);
+  const code = source.match(codeField);
+  if (!version || !code) throw new Error('Expected numeric release versions in config/app.js.');
+  const patch = Number(version[3]) + 1;
+  const versionCode = Number(code[2]) + 1;
+  if (!Number.isSafeInteger(patch) || versionCode > 2_100_000_000) {
+    throw new Error('Release version exceeds the supported range in config/app.js.');
+  }
+  const nextVersion = `${version[2]}${patch}`;
+  const nextSource = source
+    .replace(
+      versionField,
+      (_, prefix, _majorMinor, _patch, suffix) => `${prefix}${nextVersion}${suffix}`,
+    )
+    .replace(codeField, (_, prefix, _code, suffix) => `${prefix}${versionCode}${suffix}`);
+  const nextConfig = path.join(logDirectory, 'app.js.next');
+  fs.writeFileSync(nextConfig, nextSource);
+  fs.renameSync(nextConfig, appConfig);
+  return { version: nextVersion, versionCode };
+}
+
 async function main() {
   if (!values.credentials || !values.keystore || !values.output) {
     throw new Error('Required options: --credentials <markdown> --keystore <jks> --output <aab>.');
@@ -98,6 +124,13 @@ async function main() {
 
   const logDirectory = path.join(projectRoot, '.expo', 'local-release');
   fs.mkdirSync(logDirectory, { recursive: true });
+  const lock = path.join(logDirectory, 'build.lock');
+  try {
+    fs.closeSync(fs.openSync(lock, 'wx'));
+  } catch (error) {
+    if (error.code === 'EEXIST') throw new Error('Local Android build lock exists: ' + lock);
+    throw error;
+  }
   const log = fs.createWriteStream(path.join(logDirectory, 'build.log'));
   async function run(command, args, cwd = projectRoot) {
     await new Promise((resolve, reject) => {
@@ -143,18 +176,13 @@ async function main() {
     }
     const expoPackage = require.resolve('expo/package.json');
     const cli = path.resolve(path.dirname(expoPackage), require(expoPackage).bin.expo);
-    if (values['reuse-native']) {
-      // Retry only the local release Gradle mods, preserving already compiled native files.
-      const { compileModsAsync } = require('expo/config-plugins');
-      const withLocalRelease = require('../config/with-local-android-release');
-      const config = withLocalRelease(
-        JSON.parse(fs.readFileSync(path.join(projectRoot, 'app.json'), 'utf8')).expo,
-      );
-      await compileModsAsync(config, { projectRoot, platforms: ['android'] });
-      console.log('Applied local release config plugin to the existing Android project.');
-    } else {
-      await run(process.execPath, [cli, 'prebuild', '--platform', 'android', '--no-install']);
-    }
+    const { version, versionCode } = advanceAndroidReleaseVersion(logDirectory);
+    const release = `Android release ${version} (${versionCode})`;
+    log.write(`${release}\n`);
+    console.log(release);
+    const prebuildArgs = [cli, 'prebuild', '--platform', 'android', '--no-install'];
+    if (values['reuse-native']) prebuildArgs.push('--no-clean');
+    await run(process.execPath, prebuildArgs);
     const androidRoot = path.join(projectRoot, 'android');
     const gradleArgs = [
       // Environment values are inlined by Metro and are not tracked by Gradle's cache.
@@ -205,6 +233,7 @@ async function main() {
       });
       if (stillOwned) spawnSync('subst.exe', [buildDrive, '/d'], { windowsHide: true });
     }
+    fs.unlinkSync(lock);
   }
 }
 

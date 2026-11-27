@@ -68,6 +68,7 @@ export * from './shape/shape';
 export * from './skeleton';
 export * from './slider/slider';
 export * from './stacked-carousel/stacked-carousel';
+export { StepTransition } from './step-transition/step-transition';
 export * from './story-list/story-list';
 export * from './switch/switch';
 export * from './table/table';

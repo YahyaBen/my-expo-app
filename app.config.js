@@ -7,6 +7,7 @@ module.exports = ({ config }) => {
   const androidGoogleMapsApiKey = googleMaps.androidApiKey || undefined;
   const iosGoogleMapsApiKey = googleMaps.iosApiKey || undefined;
   const googleIosClientId = googleAuth.iosClientId;
+  const alternateIcons = Object.entries(brand.alternateIcons);
 
   return {
     ...config,
@@ -79,37 +80,26 @@ module.exports = ({ config }) => {
       ['react-native-maps', { androidGoogleMapsApiKey, iosGoogleMapsApiKey }],
       ['expo-dev-client', { addGeneratedScheme: variant === 'development' }],
       ['expo-font', { fonts: headingFont.file ? [headingFont.file] : [] }],
-      ...(brand.lightIcon || brand.redIcon
+      ...(alternateIcons.length
         ? [
             [
               'expo-awesome-app-icon',
               {
-                icons: {
-                  ...(brand.lightIcon
-                    ? {
-                        light: {
-                          ios: { light: brand.lightIcon },
-                          android: {
-                            image: brand.lightIcon,
-                            foregroundImage: brand.android.lightIconForeground,
-                            backgroundColor: brand.android.adaptiveIcon?.backgroundColor,
-                          },
-                        },
-                      }
-                    : {}),
-                  ...(brand.redIcon
-                    ? {
-                        red: {
-                          ios: { light: brand.redIcon },
-                          android: {
-                            image: brand.redIcon,
-                            foregroundImage: brand.android.redIconForeground,
-                            backgroundColor: brand.android.adaptiveIcon?.backgroundColor,
-                          },
-                        },
-                      }
-                    : {}),
-                },
+                icons: Object.fromEntries(
+                  alternateIcons.map(([name, { image, foregroundImage, backgroundColor }]) => [
+                    name,
+                    {
+                      ios: { light: image },
+                      android: {
+                        image,
+                        foregroundImage,
+                        backgroundColor: foregroundImage
+                          ? (backgroundColor ?? brand.android.adaptiveIcon?.backgroundColor)
+                          : undefined,
+                      },
+                    },
+                  ]),
+                ),
               },
             ],
           ]
@@ -119,7 +109,10 @@ module.exports = ({ config }) => {
         {
           image: brand.splash.image,
           backgroundColor: brand.splash.backgroundColor,
-          dark: { backgroundColor: brand.splash.darkBackgroundColor },
+          dark: {
+            backgroundColor: brand.splash.darkBackgroundColor,
+            image: brand.splash.darkImage,
+          },
           imageWidth: 200,
           resizeMode: 'contain',
         },

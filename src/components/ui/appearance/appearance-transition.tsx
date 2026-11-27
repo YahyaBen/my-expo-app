@@ -193,19 +193,20 @@ export function AppearanceTransition({
           {children}
         </View>
         {reveal ? (
-          reveal.style === 'xbox' ? (
-            <XboxSnapshotReveal
-              width={reveal.width}
-              height={reveal.height}
-              sourceScheme={reveal.sourceScheme}
+          reveal.style === 'circular' ? (
+            <SnapshotReveal
+              reveal={reveal}
+              duration={2_000}
               image={image}
               onCovered={applyPending}
               onComplete={finish}
             />
           ) : (
-            <SnapshotReveal
-              reveal={reveal}
-              duration={2_000}
+            <XboxSnapshotReveal
+              logo={reveal.style}
+              width={reveal.width}
+              height={reveal.height}
+              sourceScheme={reveal.sourceScheme}
               image={image}
               onCovered={applyPending}
               onComplete={finish}

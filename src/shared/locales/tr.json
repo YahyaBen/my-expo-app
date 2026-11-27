@@ -1,6 +1,5 @@
 {
   "onboarding": {
-    "tour": "Uygulama turu",
     "step": "{{current}}. adım / {{total}}",
     "skip": "Atla",
     "next": "Devam et",
@@ -285,19 +284,19 @@
     "themeTransition": "Tema geçişi",
     "transitions": {
       "circular": "Dairesel",
-      "xbox": "Xbox açılışı"
+      "xbox": "Xbox açılışı",
+      "bloom": "Bloom"
     },
     "tab": "Ayarlar",
     "title": "Uygulama Ayarları",
     "appearance": "Görünüm",
     "appIcon": "Uygulama simgesi",
-    "appIconRed": "Kırmızı",
     "appIconHint": "Simge seçmek için kaydırın, ardından Uygula'ya dokunun.",
     "appIconApply": "Uygula",
     "appIconCurrent": "Geçerli simgeniz bu.",
     "appIconUnavailable": "Simge şu anda değiştirilemiyor.",
     "appIconFailed": "Simge değiştirilemedi. Tekrar deneyin.",
-    "appIconPending": "Önceki değişiklik bekliyor. Yeniden denemek için Uygula'ya dokunun.",
+    "appIconPending": "Uygulamadan çıkınca simge değişecek.",
     "socialNotifications": "Sosyal bildirimler",
     "chat": "Sohbet",
     "chatDescription": "Özel mesajlar, grup mesajları ve grup davetleri.",
@@ -937,6 +936,7 @@
       "login": "Google veya e-posta ve şifre ile giriş yapma sayfası.",
       "register": "Google veya e-posta ve şifre formuyla kayıt olma sayfası.",
       "launch-screen": "Açılış ekranı uygulama hazırlanırken markayı tanıtır. Çıkış animasyonunu önizlemek için dokunun.",
+      "onboarding": "Uygulamayı tanıtan üç adımlı turu deneyin.",
       "otp-bottom-sheet": "Doğrulama paneli altı haneli kod toplar. Yerel deneme için açıp 123456 girin.",
       "verification-code-face": "Kod girişi altı haneyi hareketli karakterle birleştirir. Başarı için 123456, hata için başka kod girin."
     },
@@ -1253,6 +1253,7 @@
       "login": "Giriş yap",
       "register": "Kayıt ol",
       "launch-screen": "Açılış ekranı",
+      "onboarding": "Uygulama turu",
       "otp-bottom-sheet": "Doğrulama paneli",
       "verification-code-face": "Doğrulama kodu yüzü"
     }

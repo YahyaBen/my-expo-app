@@ -5,6 +5,17 @@
  * OAuth client secrets, FCM service-account private keys or signing passwords.
  * Optional environment overrides are documented in .env.example.
  */
+function launcherIcon(name, appearance) {
+  return {
+    image: `./assets/app-icons/${name}-${appearance}.png`,
+    foregroundImage: `./assets/app-icons/${name}-${appearance}-foreground.png`,
+    backgroundColor: appearance === 'light' ? '#F3F6FC' : '#131A2B',
+  };
+}
+
+const expoDarkIcon = launcherIcon('expo', 'dark');
+const expoLightIcon = launcherIcon('expo', 'light');
+
 module.exports = {
   // Default for local commands. APP_VARIANT / EAS build profiles can override it.
   variant: 'development',
@@ -18,12 +29,18 @@ module.exports = {
     scheme: 'expomobiletemplate',
 
     // Store-visible version. Increase for incompatible native changes (OTA policy).
-    version: '1.0.11',
+    version: '1.0.17',
 
-    // Default, optional light and optional red home-screen icons.
-    icon: './assets/AppIcon-Bloom.icon/Assets/icon.png',
-    lightIcon: './assets/AppIcon-Light.icon/Assets/icon.png',
-    redIcon: './assets/AppIcon-Red.icon/Assets/icon.png',
+    // Default and alternate home-screen icons.
+    icon: expoDarkIcon.image,
+    // Keep existing native aliases so launcher selections survive a binary update.
+    alternateIcons: {
+      light: expoLightIcon,
+      red: launcherIcon('react', 'light'),
+      dark: launcherIcon('react', 'dark'),
+      yellow: launcherIcon('javascript', 'light'),
+      green: launcherIcon('javascript', 'dark'),
+    },
     presentation: {
       palette: 'bloom', // 'bloom', 'ux' or 'system'; saved user preferences take precedence.
       launch: 'branded', // 'minimal' or 'branded'.
@@ -34,23 +51,21 @@ module.exports = {
       // Production ID; variant identitySuffix is appended automatically.
       bundleIdentifier: 'com.hyrkul.mobiletemplate',
       buildNumber: '2', // iOS CFBundleVersion; increase before another store upload.
-      icon: './assets/AppIcon-Bloom.icon',
     },
     android: {
       // Production ID; Firebase JSON must match the final package including suffix.
       package: 'com.hyrkul.mobiletemplate',
-      versionCode: 19, // Android build number; increase before another Play upload.
+      versionCode: 24, // Android build number; increase before another Play upload.
       adaptiveIcon: {
-        foregroundImage: './assets/adaptive-foreground-bloom.png',
-        backgroundColor: '#170F25',
+        foregroundImage: expoDarkIcon.foregroundImage,
+        backgroundColor: expoDarkIcon.backgroundColor,
       },
-      lightIconForeground: './assets/adaptive-foreground-light.png',
-      redIconForeground: './assets/adaptive-foreground-red.png',
     },
     splash: {
-      image: './assets/adaptive-foreground-bloom.png',
-      backgroundColor: '#F8F4FF',
-      darkBackgroundColor: '#170F25',
+      image: expoLightIcon.foregroundImage,
+      backgroundColor: expoLightIcon.backgroundColor,
+      darkImage: expoDarkIcon.foregroundImage,
+      darkBackgroundColor: expoDarkIcon.backgroundColor,
     },
     eas: {
       owner: 'hyrkul', // Expo account / organization; optional.

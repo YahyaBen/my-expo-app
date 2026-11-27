@@ -1,6 +1,5 @@
 {
   "onboarding": {
-    "tour": "アプリツアー",
     "step": "ステップ {{current}} / {{total}}",
     "skip": "スキップ",
     "next": "次へ",
@@ -285,19 +284,19 @@
     "themeTransition": "テーマ切り替えアニメーション",
     "transitions": {
       "circular": "円形",
-      "xbox": "Xbox イントロ"
+      "xbox": "Xbox イントロ",
+      "bloom": "Bloom"
     },
     "tab": "設定",
     "title": "アプリ設定",
     "appearance": "外観",
     "appIcon": "アプリアイコン",
-    "appIconRed": "赤",
     "appIconHint": "スワイプしてアイコンを選び、「適用」をタップしてください。",
     "appIconApply": "適用",
     "appIconCurrent": "現在のアイコンです。",
     "appIconUnavailable": "現在、アイコンを変更できません。",
     "appIconFailed": "アイコンを変更できませんでした。再試行してください。",
-    "appIconPending": "前の変更が保留中です。「適用」で再試行してください。",
+    "appIconPending": "アプリを離れるとアイコンが切り替わります。",
     "socialNotifications": "ソーシャル通知",
     "chat": "チャット",
     "chatDescription": "ダイレクトメッセージ、グループメッセージ、グループへの招待。",
@@ -937,6 +936,7 @@
       "login": "Google またはメールアドレスとパスワードでログインするページです。",
       "register": "Google またはメールアドレスとパスワードのフォームで登録するページです。",
       "launch-screen": "起動画面は準備中にアプリを紹介します。タップしてブランドの退出アニメーションを見られます。",
+      "onboarding": "アプリを紹介する3ステップのツアーを試せます。",
       "otp-bottom-sheet": "確認シートは6桁を受け付けます。開いて123456を入力するとローカルで試せます。",
       "verification-code-face": "6桁の入力とキャラクターが連動します。123456で成功、他のコードでエラーになります。"
     },
@@ -1253,6 +1253,7 @@
       "login": "ログイン",
       "register": "新規登録",
       "launch-screen": "起動画面",
+      "onboarding": "アプリツアー",
       "otp-bottom-sheet": "確認シート",
       "verification-code-face": "確認コードのキャラクター"
     }

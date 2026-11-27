@@ -9,20 +9,41 @@ import {
   PageScreen,
   PageSection,
   UniversalTextContent as Text,
-  type PhotoItem,
+  type CircularCarouselItem,
 } from '@components/ui';
 import { screenContentMaxWidth, spacing } from '@/constants/layout';
 
-// Keep the original carousel selector for the native default icon.
-const iconChoices = ['dark', 'light', 'red'] as const;
+// The native default icon uses null, so it needs its own carousel ID.
+const defaultIconChoice = 'bloom';
+const iconChoices = [defaultIconChoice, 'light', 'red', 'dark', 'yellow', 'green'] as const;
 type AppIconChoice = (typeof iconChoices)[number];
-type AppIconPhoto = PhotoItem & { id: AppIconChoice };
+type AppIconPhoto = CircularCarouselItem & { id: AppIconChoice };
 
-const iconSources = {
-  light: require('@assets/AppIcon-Light.icon/Assets/icon.png'),
-  dark: require('@assets/AppIcon-Bloom.icon/Assets/icon.png'),
-  red: require('@assets/AppIcon-Red.icon/Assets/icon.png'),
-};
+// IDs match the native launcher aliases. Keep labels independent of those IDs.
+const iconsByChoice = {
+  bloom: { name: 'Expo', tone: 'dark', source: require('@assets/images/layers-logo-dark.svg') },
+  light: { name: 'Expo', tone: 'light', source: require('@assets/images/layers-logo-light.svg') },
+  red: {
+    name: 'React',
+    tone: 'light',
+    source: require('@assets/images/layers-logo-react-light.svg'),
+  },
+  dark: {
+    name: 'React',
+    tone: 'dark',
+    source: require('@assets/images/layers-logo-react-dark.svg'),
+  },
+  yellow: {
+    name: 'JavaScript',
+    tone: 'light',
+    source: require('@assets/images/layers-logo-javascript-light.svg'),
+  },
+  green: {
+    name: 'JavaScript',
+    tone: 'dark',
+    source: require('@assets/images/layers-logo-javascript-dark.svg'),
+  },
+} as const;
 
 function loadAppIcons(): typeof import('expo-awesome-app-icon') | null {
   if (!requireOptionalNativeModule('AwesomeAppIcon')) return null;
@@ -47,9 +68,9 @@ export function AppIconPicker() {
     const available = icons?.getAvailableIcons();
     // Older native builds may not contain every artwork bundled in JavaScript.
     const supported = iconChoices.filter(
-      (id) => id === 'dark' || !icons || available?.includes(id),
+      (id) => id === defaultIconChoice || !icons || available?.includes(id),
     );
-    const first = supported.find((id) => id === iconState?.selected) ?? 'dark';
+    const first = supported.find((id) => id === iconState?.selected) ?? defaultIconChoice;
     return [first, ...supported.filter((id) => id !== first)];
   });
   const [draft, setDraft] = useState(choices[0]);
@@ -66,14 +87,20 @@ export function AppIconPicker() {
     return () => subscription.remove();
   }, [icons, isPending]);
 
-  const installed = iconChoices.find((id) => id === iconState?.installed) ?? 'dark';
+  const installed = iconChoices.find((id) => id === iconState?.installed) ?? defaultIconChoice;
   const isCurrent = !isPending && draft === installed;
-  const labels = { dark: 'Bloom', light: t('appearance.light'), red: t('settings.appIconRed') };
-  const items: AppIconPhoto[] = choices.map((id) => ({
-    id,
-    source: iconSources[id],
-    label: labels[id],
-  }));
+  const items: AppIconPhoto[] = choices.map((id) => {
+    const { name, tone, source } = iconsByChoice[id];
+    return {
+      id,
+      source,
+      label: `${name} · ${t(`appearance.${tone}`)}`,
+      imageFrame: {
+        backgroundColor: tone === 'light' ? '#F3F6FC' : '#131A2B',
+        insetRatio: 0.14,
+      },
+    };
+  });
 
   async function applyIcon() {
     if (!icons || changeInFlight.current || isCurrent) return;
@@ -81,12 +108,12 @@ export function AppIconPicker() {
     setChanging(true);
     setFailed(false);
     try {
-      const iconName = draft === 'dark' ? null : draft;
-      // Apply now: a queued Android selection can stay pending after backgrounding.
-      await icons.setAppIcon(iconName);
+      const iconName = draft === defaultIconChoice ? null : draft;
+      // Switching Android launcher aliases in the foreground can close the app.
+      await icons.setAppIcon(iconName, { deferUntilBackground: true });
       const nextState = icons.getAppIconState();
       setIconState(nextState);
-      setFailed(nextState.isPending || nextState.installed !== iconName);
+      setFailed(nextState.selected !== iconName);
     } catch {
       setFailed(true);
     } finally {

@@ -23,6 +23,7 @@ export function AppearanceTransitionControl({
     >
       <Picker.Item label={t('settings.transitions.circular')} value="circular" />
       <Picker.Item label={t('settings.transitions.xbox')} value="xbox" />
+      <Picker.Item label={t('settings.transitions.bloom')} value="bloom" />
     </Picker>
   );
 }

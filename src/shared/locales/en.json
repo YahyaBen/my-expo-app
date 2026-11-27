@@ -1,6 +1,5 @@
 {
   "onboarding": {
-    "tour": "App tour",
     "step": "Step {{current}} of {{total}}",
     "skip": "Skip",
     "next": "Continue",
@@ -288,16 +287,16 @@
     "themeTransition": "Theme transition",
     "transitions": {
       "circular": "Circular",
-      "xbox": "Xbox intro"
+      "xbox": "Xbox intro",
+      "bloom": "Bloom"
     },
     "appIcon": "App icon",
-    "appIconRed": "Red",
     "appIconHint": "Swipe to choose an icon, then tap Apply.",
     "appIconApply": "Apply",
     "appIconCurrent": "This is your current icon.",
     "appIconUnavailable": "App icon changes are unavailable right now.",
     "appIconFailed": "The app icon couldn’t be changed. Try again.",
-    "appIconPending": "The previous change is still pending. Tap Apply to try again.",
+    "appIconPending": "The icon will change when you leave the app.",
     "socialNotifications": "Social notifications",
     "chat": "Chat",
     "chatDescription": "Direct messages, group messages and group invitations.",
@@ -930,6 +929,7 @@
       "login": "A login page with Google and email/password sign-in.",
       "register": "A registration page with Google and an email/password form.",
       "launch-screen": "A launch screen introduces the app while it becomes ready. Tap to preview the branded exit animation.",
+      "onboarding": "Preview a three-step introduction to the app.",
       "otp-bottom-sheet": "A verification sheet collects a six-digit code. Open it and enter 123456 to try local verification.",
       "verification-code-face": "Code entry pairs six digits with an animated character. Enter 123456 for success or another code for an error."
     },
@@ -1242,6 +1242,7 @@
       "login": "Login",
       "register": "Register",
       "launch-screen": "Launch screen",
+      "onboarding": "Onboarding",
       "otp-bottom-sheet": "Verification sheet",
       "verification-code-face": "Verification code face"
     }

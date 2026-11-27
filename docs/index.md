@@ -27,5 +27,6 @@ Maintained guides are listed below. Component contracts belong to independent sk
 ## Builds and engineering
 
 - [EAS development builds](eas-development-builds.md)
+- [Local Android release build](local-android-build.md)
 - [App updates](app-updates.md)
 - [Native performance](performance.md)

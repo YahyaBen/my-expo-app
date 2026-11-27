@@ -1,6 +1,5 @@
 {
   "onboarding": {
-    "tour": "앱 둘러보기",
     "step": "{{total}}단계 중 {{current}}단계",
     "skip": "건너뛰기",
     "next": "계속",
@@ -285,19 +284,19 @@
     "themeTransition": "테마 전환 효과",
     "transitions": {
       "circular": "원형",
-      "xbox": "Xbox 인트로"
+      "xbox": "Xbox 인트로",
+      "bloom": "Bloom"
     },
     "tab": "설정",
     "title": "앱 설정",
     "appearance": "외관",
     "appIcon": "앱 아이콘",
-    "appIconRed": "빨강",
     "appIconHint": "밀어서 아이콘을 고른 뒤 적용을 누르세요.",
     "appIconApply": "적용",
     "appIconCurrent": "현재 아이콘입니다.",
     "appIconUnavailable": "지금은 앱 아이콘을 변경할 수 없습니다.",
     "appIconFailed": "아이콘을 변경하지 못했습니다. 다시 시도하세요.",
-    "appIconPending": "이전 변경이 처리 중입니다. 적용을 눌러 다시 시도하세요.",
+    "appIconPending": "앱을 나가면 아이콘이 변경됩니다.",
     "socialNotifications": "소셜 알림",
     "chat": "채팅",
     "chatDescription": "개인 메시지, 그룹 메시지 및 그룹 초대입니다.",
@@ -937,6 +936,7 @@
       "login": "Google 또는 이메일과 비밀번호로 로그인하는 페이지입니다.",
       "register": "Google 또는 이메일과 비밀번호 양식으로 가입하는 페이지입니다.",
       "launch-screen": "시작 화면은 앱 준비 중 브랜드를 보여 줍니다. 눌러 종료 애니메이션을 보세요.",
+      "onboarding": "앱을 소개하는 세 단계의 안내를 체험해 보세요.",
       "otp-bottom-sheet": "인증 시트는 6자리 코드를 입력받습니다. 열고 123456으로 로컬 인증을 시험하세요.",
       "verification-code-face": "코드 입력은 6자리와 캐릭터를 결합합니다. 123456은 성공, 다른 코드는 오류를 표시합니다."
     },
@@ -1253,6 +1253,7 @@
       "login": "로그인",
       "register": "회원가입",
       "launch-screen": "시작 화면",
+      "onboarding": "앱 둘러보기",
       "otp-bottom-sheet": "인증 시트",
       "verification-code-face": "인증 코드 캐릭터"
     }

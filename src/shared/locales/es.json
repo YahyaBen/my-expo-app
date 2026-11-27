@@ -1,6 +1,5 @@
 {
   "onboarding": {
-    "tour": "Recorrido por la app",
     "step": "Paso {{current}} de {{total}}",
     "skip": "Saltar",
     "next": "Continuar",
@@ -285,19 +284,19 @@
     "themeTransition": "Transición del tema",
     "transitions": {
       "circular": "Circular",
-      "xbox": "Intro de Xbox"
+      "xbox": "Intro de Xbox",
+      "bloom": "Bloom"
     },
     "tab": "Ajustes",
     "title": "Ajustes de la app",
     "appearance": "Apariencia",
     "appIcon": "Icono de la app",
-    "appIconRed": "Rojo",
     "appIconHint": "Desliza para elegir un icono y toca Aplicar.",
     "appIconApply": "Aplicar",
     "appIconCurrent": "Este es tu icono actual.",
     "appIconUnavailable": "No se puede cambiar el icono en este momento.",
     "appIconFailed": "No se pudo cambiar el icono. Inténtalo de nuevo.",
-    "appIconPending": "El cambio anterior sigue pendiente. Toca Aplicar para intentarlo de nuevo.",
+    "appIconPending": "El icono cambiará cuando salgas de la aplicación.",
     "socialNotifications": "Notificaciones sociales",
     "chat": "Chat",
     "chatDescription": "Mensajes directos, mensajes de grupo e invitaciones a grupos.",
@@ -928,6 +927,7 @@
       "login": "Una página para iniciar sesión con Google o correo electrónico y contraseña.",
       "register": "Una página de registro con Google o un formulario de correo electrónico y contraseña.",
       "launch-screen": "Una pantalla de inicio presenta la app mientras se prepara. Toca para ver la animación de salida de la marca.",
+      "onboarding": "Prueba una introducción a la app en tres pasos.",
       "otp-bottom-sheet": "Un panel de verificación recoge un código de seis dígitos. Ábrelo e introduce 123456 para probar la verificación local.",
       "verification-code-face": "La entrada de código combina seis dígitos con un personaje animado. Introduce 123456 para el éxito u otro código para un error."
     },
@@ -1240,6 +1240,7 @@
       "login": "Iniciar sesión",
       "register": "Registrarse",
       "launch-screen": "Pantalla de inicio",
+      "onboarding": "Recorrido por la app",
       "otp-bottom-sheet": "Panel de verificación",
       "verification-code-face": "Personaje del código de verificación"
     }

@@ -14,6 +14,7 @@ expo-env.d.ts
 /credentials.json
 *.orig.*
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key

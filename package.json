@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node scripts/start.cjs",
     "android": "expo run:android",
+    "build:android:local": "node scripts/build-android-local.cjs",
     "ios": "expo run:ios",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint . --max-warnings=0",

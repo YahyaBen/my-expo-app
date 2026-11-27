@@ -1,6 +1,6 @@
 import { Fill, Group, Image, Path, Skia, usePathValue, type SkImage } from 'react-native-skia';
 import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
-import { appendXboxEntrance, getXboxFrame, type createXboxArtwork } from './xbox-artwork';
+import { appendXboxEntrance, getXboxFrame, type createLogoArtwork } from './xbox-artwork';
 
 /** Canvas content only; the existing reveal owns capture, timing and cancellation. */
 export function XboxIntro({
@@ -12,7 +12,7 @@ export function XboxIntro({
   background,
   foreground,
 }: Readonly<{
-  artwork: ReturnType<typeof createXboxArtwork>;
+  artwork: ReturnType<typeof createLogoArtwork>;
   progress: SharedValue<number>;
   image: SharedValue<SkImage | null>;
   width: number;
@@ -20,8 +20,8 @@ export function XboxIntro({
   background: string;
   foreground: string;
 }>) {
-  const { radius, maxRadius, centerX, centerY } = artwork;
-  const frame = useDerivedValue(() => getXboxFrame(progress.get(), radius, maxRadius));
+  const { zoom, centerX, centerY } = artwork;
+  const frame = useDerivedValue(() => getXboxFrame(progress.get(), zoom));
   const cover = useDerivedValue(() => frame.get().cover);
   const solid = useDerivedValue(() => frame.get().solid);
   const matrix = useDerivedValue(() =>

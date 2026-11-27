@@ -1,6 +1,5 @@
 {
   "onboarding": {
-    "tour": "应用导览",
     "step": "第 {{current}} 步，共 {{total}} 步",
     "skip": "跳过",
     "next": "继续",
@@ -285,19 +284,19 @@
     "themeTransition": "主题切换动画",
     "transitions": {
       "circular": "圆形扩散",
-      "xbox": "Xbox 开场"
+      "xbox": "Xbox 开场",
+      "bloom": "Bloom"
     },
     "tab": "设置",
     "title": "应用设置",
     "appearance": "外观",
     "appIcon": "应用图标",
-    "appIconRed": "红色",
     "appIconHint": "滑动选择图标，然后点按“应用”。",
     "appIconApply": "应用",
     "appIconCurrent": "这是你当前的图标。",
     "appIconUnavailable": "暂时无法更改应用图标。",
     "appIconFailed": "无法更改应用图标，请重试。",
-    "appIconPending": "上次更改仍在处理中。点按“应用”以重试。",
+    "appIconPending": "离开应用后，图标会更换。",
     "socialNotifications": "社交通知",
     "chat": "聊天",
     "chatDescription": "私信、群聊消息和群聊邀请。",
@@ -928,6 +927,7 @@
       "login": "使用 Google 或电子邮箱和密码登录的页面。",
       "register": "使用 Google 或电子邮箱和密码表单注册的页面。",
       "launch-screen": "启动屏在应用准备就绪前展示品牌。点按以预览品牌退出动画。",
+      "onboarding": "体验三步应用导览。",
       "otp-bottom-sheet": "验证面板用于输入六位验证码。打开后输入 123456 以试用本地验证。",
       "verification-code-face": "验证码输入搭配动画角色。输入 123456 显示成功，输入其他验证码显示错误。"
     },
@@ -1240,6 +1240,7 @@
       "login": "登录",
       "register": "注册",
       "launch-screen": "启动屏",
+      "onboarding": "应用导览",
       "otp-bottom-sheet": "验证面板",
       "verification-code-face": "验证码表情"
     }

@@ -24,19 +24,21 @@ appearance. The registry validates both files and imports them statically.
 A brand selects them with `presentation.launch: "branded"` and
 `presentation.launchArtwork: "et"`.
 
-The `templateIcon` launch artwork uses the Bloom launcher image. Native app and
-adaptive icons and the native splash have their own manifest fields.
+The `templateIcon` launch artwork uses the Expo-front Layers SVG for the
+resolved appearance. Native launcher and splash artwork have their own fields
+in `config/app.js`.
 
-The App Icon picker offers Bloom, Light and Red. Bloom is the native default.
-`app` in `config/app.js` registers
-alternate artwork and padded Android foregrounds; `app.config.js` declares the
-Light and Red native resources through `expo-awesome-app-icon`. Red uses the same
-metallic design with a ruby/crimson palette in `assets/AppIcon-Red.icon/`.
+The App Icon picker offers light and dark versions of the Expo-front, React-front
+and JavaScript-front Layers artwork. Expo Dark is the native default. The picker
+loads the source SVGs from `assets/images/`. Native builds use matching square
+PNG renders and padded Android adaptive foregrounds from `assets/app-icons/`.
+`app.config.js` registers the alternates through `expo-awesome-app-icon`.
+Existing launcher alias IDs are retained across binary updates.
 The picker only enables choices bundled into the installed native build.
-Apply switches the native launcher icon immediately and checks the installed icon
-before marking it current. An older pending Android selection can be reapplied or
-canceled by applying the installed icon. Some Android launchers may close the app
-or take a moment to refresh after an icon switch.
+Apply switches the icon immediately on iOS. On Android, Apply saves the choice
+and switches the launcher icon after the app goes into the background. The picker
+shows the pending status and checks the installed icon when the app returns.
+Applying the installed icon cancels a pending change.
 Adding an icon requires a new native build and app version under the current
 `appVersion` runtime policy; it cannot be delivered as a launcher icon through OTA.
 

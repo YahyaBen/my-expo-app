@@ -79,6 +79,9 @@ report native-device, live-backend and static verification separately.
 
 ## Navigation and native builds
 
+- When a task requests or requires a local Android release build, read and execute
+  the [local Android build runbook](docs/local-android-build.md). Report the build
+  result or the specific prerequisite that blocked it.
 - Use Expo Router. Keep screens/navigators in `src/app/` and reusable code outside
   it. Import `Link`, `router` and `useLocalSearchParams` from `expo-router`.
 - Configure generated native behavior through `app.json` and config plugins;

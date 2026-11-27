@@ -27,7 +27,8 @@
     },
     "templateIcon": {
       "type": "image",
-      "file": "./assets/AppIcon-Bloom.icon/Assets/icon.png"
+      "file": "./assets/images/layers-logo-light.svg",
+      "darkFile": "./assets/images/layers-logo-dark.svg"
     }
   }
 }
