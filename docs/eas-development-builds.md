@@ -129,8 +129,9 @@ checking OS permission and creating the notification channel. The selected EAS
 project ID comes from Expo configuration; the application ID comes from the
 installed binary. Registration runs while Settings is visible. The field rereads
 on resume and supports manual retry; Expo manages native device-token mapping.
-Startup requests notification permission after launch on iOS and Android if the
-user has not made a choice yet. Previous grants or denials skip the startup prompt.
+The app checks notification permission after launch and on return from the background
+on iOS and Android. It shows the system prompt for the first request. If permission
+is still off on a later open, a dismissible reminder links to device settings.
 Android also configures foreground presentation; startup does not register a new
 Expo token. Native Expo delivery handles background
 alerts. Notification taps open the app without feature-specific routing; custom

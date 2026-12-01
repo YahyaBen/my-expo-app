@@ -230,6 +230,7 @@ export function AppearanceTransition({
             <XboxSnapshotReveal
               width={reveal.width}
               height={reveal.height}
+              logo={reveal.style}
               sourceScheme={reveal.sourceScheme}
               image={image}
               onCovered={reveal.onCovered}

@@ -343,6 +343,7 @@
       "location": "Utiliser la localisation",
       "haptics": "Retour haptique",
       "notificationsHint": "Utilisez les réglages du téléphone pour désactiver les notifications ou retirer les autorisations système.",
+      "notificationsReminder": "Activez les notifications pour cette application dans les réglages de votre appareil.",
       "requestFailed": "Impossible de modifier l’autorisation. Vérifiez les réglages du téléphone et réessayez.",
       "settingsFailed": "Impossible d’ouvrir les réglages du téléphone. Ouvrez-les manuellement pour modifier les autorisations.",
       "saveFailed": "Impossible de restaurer ou d’enregistrer les préférences du téléphone. Les modifications risquent d’être perdues au redémarrage.",

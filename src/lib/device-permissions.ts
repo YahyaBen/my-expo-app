@@ -37,7 +37,6 @@ const devicePermissions = {
 
 const ANDROID_NOTIFICATION_REQUESTED_KEY = 'appAndroidNotificationPermissionRequested';
 let notificationPermissionRequest: Promise<DevicePermission> | undefined;
-let startupNotificationPermission: Promise<DevicePermission> | undefined;
 
 export async function getDevicePermission(kind: SystemPermission): Promise<DevicePermission> {
   return devicePermissions[kind].get();
@@ -56,7 +55,7 @@ function normalizeNotificationPermission(permission: NotificationPermissionsStat
   };
 }
 
-async function getNotificationPermission() {
+export async function getNotificationPermission() {
   const current = normalizeNotificationPermission(await getPermissionsAsync());
   if (Platform.OS !== 'android' || current.granted || !current.canAskAgain) return current;
 
@@ -70,7 +69,7 @@ async function getNotificationPermission() {
   };
 }
 
-function requestNotificationPermission() {
+export function requestNotificationPermission() {
   notificationPermissionRequest ??= (async () => {
     await ensureNotificationChannel();
     const permission = await requestPermissionsAsync();
@@ -82,25 +81,6 @@ function requestNotificationPermission() {
     notificationPermissionRequest = undefined;
   });
   return notificationPermissionRequest;
-}
-
-/** Ask once after launch, preserving previous choices without opening device settings. */
-export function requestStartupNotificationPermission() {
-  startupNotificationPermission ??= (async () => {
-    const current = await getNotificationPermission();
-    if (
-      current.granted ||
-      !current.canAskAgain ||
-      current.status !== PermissionStatus.UNDETERMINED
-    ) {
-      return current;
-    }
-    return requestNotificationPermission();
-  })().catch((error) => {
-    startupNotificationPermission = undefined;
-    throw error;
-  });
-  return startupNotificationPermission;
 }
 
 /** Invoke only after a user action, and never request background location. */

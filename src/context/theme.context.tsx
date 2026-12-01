@@ -18,10 +18,10 @@ const TRANSITION_STORAGE_KEY = 'appAppearanceTransition';
 let preferencePersistence = Promise.resolve();
 
 export type ColorSchemePreference = AppColorScheme | 'system';
-export type AppearanceTransitionStyle = 'circular' | 'xbox';
+export type AppearanceTransitionStyle = 'circular' | 'xbox' | 'hyrkul';
 
 function isAppearanceTransitionStyle(value: unknown): value is AppearanceTransitionStyle {
-  return value === 'circular' || value === 'xbox';
+  return value === 'circular' || value === 'xbox' || value === 'hyrkul';
 }
 
 function isColorSchemePreference(value: unknown): value is ColorSchemePreference {
@@ -98,7 +98,7 @@ export function ThemePreferencesProvider({
 >) {
   const [themeId, updateThemeId] = useState(initialTheme);
   const [colorScheme, updateColorScheme] = useState(initialColorScheme);
-  const [transitionStyle, updateTransitionStyle] = useState<AppearanceTransitionStyle>('circular');
+  const [transitionStyle, updateTransitionStyle] = useState<AppearanceTransitionStyle>('hyrkul');
   const [appearanceReady, setAppearanceReady] = useState(!persistAppearance);
   const [reducedMotion, updateReducedMotion] = useState(initialReducedMotion);
   const [tabBarAutoHideEnabled, updateTabBarAutoHideEnabled] = useState(true);

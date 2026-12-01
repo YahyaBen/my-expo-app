@@ -27,7 +27,7 @@ const brandSchema = z.strictObject({
     )
     .default({}),
   presentation: z.strictObject({
-    palette: z.enum(['bloom', 'ux', 'system']),
+    palette: z.enum(['bleach', 'bloom', 'ux', 'system']),
     launch: z.enum(['minimal', 'branded']),
     headingFont: z.string().refine((id) => Object.hasOwn(assets.headingFonts, id)),
     launchArtwork: z.string().refine((id) => Object.hasOwn(assets.launchArtworks, id)),

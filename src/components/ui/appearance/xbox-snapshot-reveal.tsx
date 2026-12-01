@@ -17,6 +17,7 @@ import { XboxIntro } from './xbox-intro';
 export function XboxSnapshotReveal({
   width,
   height,
+  logo,
   sourceScheme,
   image,
   onCovered,
@@ -24,6 +25,7 @@ export function XboxSnapshotReveal({
 }: Readonly<{
   width: number;
   height: number;
+  logo: 'xbox' | 'hyrkul';
   sourceScheme: 'light' | 'dark';
   image: SharedValue<SkImage | null>;
   onCovered: () => void;
@@ -34,8 +36,8 @@ export function XboxSnapshotReveal({
   const background = sourceScheme === 'light' ? '#FFFFFF' : '#000000';
   const foreground = sourceScheme === 'light' ? '#000000' : '#FFFFFF';
   // Artwork belongs to this reveal; resize cancellation creates a fresh model.
-  const [artwork] = useState(() => createLogoArtwork(width, height));
-  const duration = 850;
+  const [artwork] = useState(() => createLogoArtwork(width, height, logo));
+  const duration = 1450;
 
   useEffect(() => {
     // Match the circular reveal: the full old snapshot hides the native theme commit.

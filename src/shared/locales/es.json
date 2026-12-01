@@ -343,6 +343,7 @@
       "location": "Usar ubicación",
       "haptics": "Respuesta háptica",
       "notificationsHint": "Usa los ajustes del dispositivo para desactivar las notificaciones o revocar el acceso del sistema.",
+      "notificationsReminder": "Activa las notificaciones de esta aplicación en los ajustes del dispositivo.",
       "requestFailed": "No se pudo actualizar el permiso. Comprueba los ajustes del dispositivo e inténtalo de nuevo.",
       "settingsFailed": "No se pudieron abrir los ajustes del dispositivo. Ábrelos manualmente para cambiar los permisos.",
       "saveFailed": "No se pudieron restaurar o guardar las preferencias del dispositivo. Los cambios podrían perderse al reiniciar la app.",

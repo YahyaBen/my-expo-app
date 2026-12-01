@@ -343,6 +343,7 @@
       "location": "Use location",
       "haptics": "Haptic feedback",
       "notificationsHint": "Use device settings to turn off notifications or revoke system access.",
+      "notificationsReminder": "Enable notifications for this app in your device settings.",
       "requestFailed": "Unable to update permission. Check device settings and try again.",
       "settingsFailed": "Unable to open device settings. Open them manually to change permissions.",
       "saveFailed": "Device preferences could not be restored or saved. Changes may not survive an app restart.",

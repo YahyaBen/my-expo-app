@@ -26,6 +26,7 @@ import { useDevicePreferencesReady } from '@/lib/device-preferences';
 import { configurePerformance, markStartupMilestone, PerformanceRoot } from '@/lib/performance';
 import { AppUpdatesProvider } from '@/features/updates/app-updates';
 import { AppUpdatePrompt } from '@/features/updates/app-update-prompt';
+import { NotificationPermissionPrompt } from '@/features/settings/notification-permission-prompt';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -114,29 +115,6 @@ function RootLayoutContent({ fontsReady }: Readonly<{ fontsReady: boolean }>) {
   }, [interactive]);
 
   useEffect(() => {
-    if (!interactive || !active) return;
-    let disposed = false;
-    void import('@/lib/device-permissions')
-      .then(async ({ requestStartupNotificationPermission }) => {
-        if (disposed) return;
-        await requestStartupNotificationPermission();
-        if (
-          disposed ||
-          Platform.OS !== 'android' ||
-          !brand.pushNotifications ||
-          brand.variant !== 'development'
-        )
-          return;
-        const { subscribeToDevelopmentPushTopic } = await import('@/lib/push-notifications');
-        if (!disposed) return subscribeToDevelopmentPushTopic();
-      })
-      .catch(() => console.warn('[Notifications] Could not complete notification startup setup.'));
-    return () => {
-      disposed = true;
-    };
-  }, [interactive, active]);
-
-  useEffect(() => {
     if (appearanceReady)
       Appearance.setColorScheme(appearance === 'system' ? 'unspecified' : appearance);
   }, [appearance, appearanceReady]);
@@ -174,6 +152,7 @@ function RootLayoutContent({ fontsReady }: Readonly<{ fontsReady: boolean }>) {
           />
         ) : null}
         {!showLaunchScreen && <AlertHost />}
+        {interactive && <NotificationPermissionPrompt />}
         <AppUpdatePrompt ready={interactive && active} />
       </AppearanceTransition>
     </AppUpdatesProvider>

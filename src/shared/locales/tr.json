@@ -343,6 +343,7 @@
       "location": "Konumu kullan",
       "haptics": "Dokunsal geri bildirim",
       "notificationsHint": "Bildirimleri kapatmak veya sistem iznini kaldırmak için cihaz ayarlarını kullanın.",
+      "notificationsReminder": "Cihaz ayarlarından bu uygulama için bildirimleri etkinleştirin.",
       "requestFailed": "İzin güncellenemedi. Cihaz ayarlarını kontrol edip tekrar deneyin.",
       "settingsFailed": "Cihaz ayarları açılamadı. İzinleri değiştirmek için elle açın.",
       "saveFailed": "Cihaz tercihleri geri yüklenemedi veya kaydedilemedi. Yeniden başlatınca değişiklikler kaybolabilir.",

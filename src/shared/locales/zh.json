@@ -343,6 +343,7 @@
       "location": "使用位置",
       "haptics": "触感反馈",
       "notificationsHint": "前往设备设置，关闭通知或撤销系统访问权限。",
+      "notificationsReminder": "请在设备设置中开启此应用的通知。",
       "requestFailed": "无法更新权限，请检查设备设置后重试。",
       "settingsFailed": "无法打开设备设置，请手动打开以更改权限。",
       "saveFailed": "无法恢复或保存设备偏好设置，应用重启后可能丢失这些更改。",

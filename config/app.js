@@ -43,7 +43,7 @@ module.exports = {
       green: launcherIcon('javascript', 'dark'),
     },
     presentation: {
-      palette: 'ux', // 'bloom', 'ux' or 'system'; saved user preferences take precedence.
+      palette: 'ux', // 'bleach', 'bloom', 'ux' or 'system'; saved user preferences take precedence.
       launch: 'branded', // 'minimal' or 'branded'.
       headingFont: 'system', // Registered ID in config/brand-assets.json.
       launchArtwork: 'hyrkul', // Registered ID in config/brand-assets.json.
