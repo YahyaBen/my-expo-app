@@ -69,10 +69,12 @@ newer installed binary to equal the public version. Settings reads the installed
 version/build from `expo-application`, rather than an OTA manifest.
 
 Store checks run only in production builds with the native module present.
-Development and preview identities have different suffixes and do not check the
-production listing. Imports are deferred so older clients without the module do
-not crash. A missing iOS listing is an unsuccessful check. Android requires a
-Google Play installation and an account eligible for the release.
+The installed build's update channel identifies production even after an OTA
+changes the manifest. Builds without a channel use the configured app variant.
+Development and preview builds skip store checks. Imports are deferred so older
+clients without the module do not crash. A missing iOS listing is an unsuccessful
+check. Android requires a Google Play installation and an account eligible for
+the release.
 
 The package uses the installed bundle ID for iOS lookup, defaulting to the US
 storefront. For an app published elsewhere, set `AppStoreCountry` in
@@ -98,7 +100,8 @@ Metro reloads and an OTA publication cannot apply those native changes.
   blocked dismissal, restart, next cold launch, offline retry and rollback.
 - With production store identities, verify a current release and an older
   installed release. Use a Play testing track/account eligible for the newer
-  version; a sideloaded preview APK does not validate Play update availability.
+  version. Apply a compatible OTA before checking for the Play release. Verify
+  the update prompt appears and starts the Play flow without clearing app data.
 - Check blocked swipe/backdrop/Android Back dismissal, native StoreKit/Play
   presentation and cancellation, duplicate taps, interrupted
   downloads, large text and English/French/Arabic layouts on both platforms.
