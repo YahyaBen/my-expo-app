@@ -891,6 +891,7 @@
       "flows": "Los controles de apariencia, los diseños de autenticación, las pantallas de inicio y la verificación de códigos cubren flujos habituales."
     },
     "descriptions": {
+      "timeline": "Muestra los eventos en orden en una cronología vertical.",
       "charts": "Explora tipos de gráficos con datos y controles de estilo interactivos.",
       "button": "Los botones activan acciones. Compara botones de cuenta de Google, colores semánticos, variantes visuales y tamaños.",
       "checkbox": "Una casilla marca o desmarca una opción independiente. Alterna este ejemplo para probar ambos estados.",
@@ -939,6 +940,12 @@
       "onboarding": "Prueba una introducción a la app en tres pasos.",
       "otp-bottom-sheet": "Un panel de verificación recoge un código de seis dígitos. Ábrelo e introduce 123456 para probar la verificación local.",
       "verification-code-face": "La entrada de código combina seis dígitos con un personaje animado. Introduce 123456 para el éxito u otro código para un error."
+    },
+    "timeline": {
+      "placed": "Pedido realizado",
+      "shipped": "Pedido enviado",
+      "shippedDescription": "El paquete va camino a tu dirección.",
+      "delivered": "Entregado"
     },
     "sheets": {
       "basic": "Panel básico",
@@ -1212,6 +1219,7 @@
     "pullToRefresh": "Desliza hacia abajo para actualizar el contador de acciones.",
     "notFound": "No se encontró este componente.",
     "names": {
+      "timeline": "Cronología",
       "charts": "Gráficos",
       "button": "Botón",
       "checkbox": "Casilla de verificación",

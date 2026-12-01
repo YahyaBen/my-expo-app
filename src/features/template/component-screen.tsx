@@ -38,6 +38,7 @@ import {
   TabNavigationBar,
   UniversalTextContent as Text,
   TextInput,
+  Timeline,
   VerificationCodeFace,
   nativeFillWidth,
   pageFormModifiers,
@@ -163,7 +164,7 @@ function CollectionDescription({ description }: Readonly<{ description: string }
 
 /** A small, local native example; only the current destination is mounted. */
 function ComponentExample({ id, title }: Readonly<{ id: ComponentId; title: string }>) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const window = useWindowDimensions();
   const fullWidth =
@@ -317,6 +318,35 @@ function ComponentExample({ id, title }: Readonly<{ id: ComponentId; title: stri
             <Shape variant="capsule" width={96} />
           </Row>
         );
+      case 'timeline': {
+        const time = new Intl.DateTimeFormat(i18n.resolvedLanguage, {
+          timeStyle: 'short',
+          timeZone: 'UTC',
+        });
+        return (
+          <Timeline
+            testID="component-timeline"
+            items={[
+              {
+                id: 'placed',
+                title: t('componentCatalog.timeline.placed'),
+                time: time.format(new Date(Date.UTC(2026, 0, 1, 9))),
+              },
+              {
+                id: 'shipped',
+                title: t('componentCatalog.timeline.shipped'),
+                time: time.format(new Date(Date.UTC(2026, 0, 1, 11, 30))),
+                description: t('componentCatalog.timeline.shippedDescription'),
+              },
+              {
+                id: 'delivered',
+                title: t('componentCatalog.timeline.delivered'),
+                time: time.format(new Date(Date.UTC(2026, 0, 1, 14, 15))),
+              },
+            ]}
+          />
+        );
+      }
       case 'native':
       case 'host':
         return (

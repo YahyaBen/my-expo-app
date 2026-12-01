@@ -891,6 +891,7 @@
       "flows": "外观控件、身份验证布局、启动屏和验证码，支持常见应用流程。"
     },
     "descriptions": {
+      "timeline": "在纵向时间线上按顺序展示事件。",
       "charts": "通过交互式数据和样式控件探索各种图表。",
       "button": "按钮用于触发操作。比较 Google 账户按钮、语义颜色、视觉样式和尺寸。",
       "checkbox": "复选框用于选中或取消独立选项。切换此示例以体验两种状态。",
@@ -939,6 +940,12 @@
       "onboarding": "体验三步应用导览。",
       "otp-bottom-sheet": "验证面板用于输入六位验证码。打开后输入 123456 以试用本地验证。",
       "verification-code-face": "验证码输入搭配动画角色。输入 123456 显示成功，输入其他验证码显示错误。"
+    },
+    "timeline": {
+      "placed": "已下单",
+      "shipped": "已发货",
+      "shippedDescription": "包裹正在送往收货地址。",
+      "delivered": "已送达"
     },
     "sheets": {
       "basic": "基础面板",
@@ -1212,6 +1219,7 @@
     "pullToRefresh": "下拉以刷新操作计数。",
     "notFound": "找不到此组件。",
     "names": {
+      "timeline": "时间线",
       "charts": "图表",
       "button": "按钮",
       "checkbox": "复选框",

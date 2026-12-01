@@ -30,7 +30,7 @@ module.exports = {
     scheme: 'expomobiletemplate',
 
     // Store-visible version. Increase for incompatible native changes (OTA policy).
-    version: '1.0.21',
+    version: '1.0.22',
 
     // Default and alternate home-screen icons.
     icon: expoDarkIcon.image,
@@ -56,7 +56,7 @@ module.exports = {
     android: {
       // Production ID; Firebase JSON must match the final package including suffix.
       package: 'com.hyrkul.mobiletemplate',
-      versionCode: 28, // Android build number; increase before another Play upload.
+      versionCode: 29, // Android build number; increase before another Play upload.
       adaptiveIcon: {
         foregroundImage: expoDarkIcon.foregroundImage,
         backgroundColor: expoDarkIcon.backgroundColor,

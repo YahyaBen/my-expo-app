@@ -11,7 +11,7 @@ active feature needs, preserve idle/motion guards and measure before optimizing.
 
 ## Clone and run
 
-Use Node 22.18+, 24.3+ or 26+ and npm with the committed `package-lock.json`.
+Use Node 22.18+, 24.3+ or 26+ and the [npm version used by EAS](docs/development.md#sdk-and-native-verification-baseline).
 
 ```sh
 npm ci

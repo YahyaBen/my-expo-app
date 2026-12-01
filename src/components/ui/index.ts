@@ -76,5 +76,6 @@ export * from './table/table';
 export * from './table/table-actions';
 export * from './text-input/text-input';
 export * from './text/universal-text';
+export * from './timeline/timeline';
 export * from './toast/toast';
 export * from './verification-code-face/verification-code-face';

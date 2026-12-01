@@ -893,6 +893,7 @@
       "flows": "Appearance controls, authentication layouts, launch screens and code verification support common app flows."
     },
     "descriptions": {
+      "timeline": "Show events in order on a vertical timeline.",
       "charts": "Explore chart types with live data and styling controls.",
       "button": "Buttons trigger actions. Compare Google account buttons, semantic colors, visual variants and sizes.",
       "checkbox": "A checkbox selects or clears an independent choice. Toggle this example to try both states.",
@@ -941,6 +942,12 @@
       "onboarding": "Preview a three-step introduction to the app.",
       "otp-bottom-sheet": "A verification sheet collects a six-digit code. Open it and enter 123456 to try local verification.",
       "verification-code-face": "Code entry pairs six digits with an animated character. Enter 123456 for success or another code for an error."
+    },
+    "timeline": {
+      "placed": "Order placed",
+      "shipped": "Order shipped",
+      "shippedDescription": "The package is on its way to your address.",
+      "delivered": "Delivered"
     },
     "sheets": {
       "basic": "Basic sheet",
@@ -1214,6 +1221,7 @@
     "pullToRefresh": "Pull down to refresh the action count.",
     "notFound": "This component could not be found.",
     "names": {
+      "timeline": "Timeline",
       "charts": "Charts",
       "button": "Button",
       "checkbox": "Checkbox",

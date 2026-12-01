@@ -36,6 +36,7 @@ export const componentCategories = [
       'table',
       'collapsible',
       'refreshable-scroll-view',
+      'timeline',
     ],
   },
   {
@@ -98,6 +99,7 @@ const icons: Partial<Record<ComponentId, IconName>> = {
   'swipeable-list-item': { ios: 'list.bullet', android: 'list' },
   'dropdown-menu': { ios: 'list.bullet.rectangle', android: 'menu' },
   table: { ios: 'tablecells', android: 'table_chart' },
+  timeline: { ios: 'clock.arrow.circlepath', android: 'history' },
   charts: { ios: 'chart.xyaxis.line', android: 'show_chart' },
   'circular-carousel': { ios: 'photo.circle', android: 'photo' },
   'google-map': { ios: 'map', android: 'map' },

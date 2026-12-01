@@ -8,8 +8,15 @@ Use [SDK 58 documentation](https://docs.expo.dev/versions/v58.0.0/) and
 `npx expo install <package>` for SDK-compatible dependencies. Keep the intentional
 Skia package alias and dependency overrides.
 
-Use Node 22.18+, 24.3+ or 26+ with npm. `npm ci` installs the committed dependency
-graph. Native package/config changes require a matching EAS development build;
+Use Node 22.18+, 24.3+ or 26+ with npm 10.9.9, the version shipped by the
+[EAS SDK 58 build images](https://docs.expo.dev/build-reference/infrastructure/).
+If `npm --version` differs, run `npm install --global npm@10.9.9` for the
+active Node installation.
+`npm ci` installs the committed dependency graph. When upgrading Expo SDK or
+changing the EAS build image, update `devEngines.packageManager.version` in
+`package.json` and regenerate the lockfile with the matching npm version.
+
+Native package/config changes require a matching EAS development build;
 Metro reloads and OTA updates cannot add native modules. Expo Go is insufficient
 for the complete catalog. Generated `ios/` and `android/` projects stay untracked;
 configure native behavior through app configuration and plugins.

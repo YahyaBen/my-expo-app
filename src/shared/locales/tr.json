@@ -900,6 +900,7 @@
       "flows": "Görünüm, kimlik doğrulama, açılış ve kod doğrulama yaygın uygulama akışlarını destekler."
     },
     "descriptions": {
+      "timeline": "Olayları dikey bir zaman çizelgesinde sırayla gösterin.",
       "charts": "Etkileşimli veri ve stil denetimleriyle grafik türlerini keşfedin.",
       "button": "Düğmeler işlem başlatır. Google hesabı düğmelerini, anlam renklerini, stilleri ve boyutları karşılaştırın.",
       "checkbox": "Onay kutusu bağımsız bir seçimi açar veya kapatır. İki durumu da deneyin.",
@@ -948,6 +949,12 @@
       "onboarding": "Uygulamayı tanıtan üç adımlı turu deneyin.",
       "otp-bottom-sheet": "Doğrulama paneli altı haneli kod toplar. Yerel deneme için açıp 123456 girin.",
       "verification-code-face": "Kod girişi altı haneyi hareketli karakterle birleştirir. Başarı için 123456, hata için başka kod girin."
+    },
+    "timeline": {
+      "placed": "Sipariş verildi",
+      "shipped": "Sipariş gönderildi",
+      "shippedDescription": "Paket teslimat adresinize doğru yolda.",
+      "delivered": "Teslim edildi"
     },
     "sheets": {
       "basic": "Temel panel",
@@ -1225,6 +1232,7 @@
     "pullToRefresh": "İşlem sayısını güncellemek için aşağı çekin.",
     "notFound": "Bu bileşen bulunamadı.",
     "names": {
+      "timeline": "Zaman çizelgesi",
       "charts": "Grafikler",
       "button": "Düğme",
       "checkbox": "Onay kutusu",

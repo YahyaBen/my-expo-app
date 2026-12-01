@@ -895,6 +895,7 @@
       "flows": "Apparence, écrans d’authentification, lancement et vérification de code accompagnent les parcours courants d’une app."
     },
     "descriptions": {
+      "timeline": "Affichez les événements dans l’ordre sur une chronologie verticale.",
       "charts": "Explorez les types de graphiques avec des données et des réglages de style interactifs.",
       "button": "Les boutons déclenchent des actions. Comparez les boutons Google, les couleurs sémantiques, les variantes et les tailles.",
       "checkbox": "Une case à cocher active ou retire un choix indépendant. Cochez cet exemple pour essayer ses deux états.",
@@ -943,6 +944,12 @@
       "onboarding": "Essayez la présentation de l’app en trois étapes.",
       "otp-bottom-sheet": "Une feuille de vérification recueille un code à six chiffres. Ouvrez-la et saisissez 123456 pour essayer la vérification locale.",
       "verification-code-face": "La saisie du code associe six chiffres à un personnage animé. Saisissez 123456 pour réussir ou un autre code pour afficher une erreur."
+    },
+    "timeline": {
+      "placed": "Commande passée",
+      "shipped": "Commande expédiée",
+      "shippedDescription": "Le colis est en route vers votre adresse.",
+      "delivered": "Livré"
     },
     "sheets": {
       "basic": "Panneau simple",
@@ -1216,6 +1223,7 @@
     "pullToRefresh": "Tirez vers le bas pour actualiser le compteur.",
     "notFound": "Ce composant est introuvable.",
     "names": {
+      "timeline": "Chronologie",
       "charts": "Graphiques",
       "button": "Bouton",
       "checkbox": "Case à cocher",
