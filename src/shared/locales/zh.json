@@ -284,8 +284,7 @@
     "themeTransition": "主题切换动画",
     "transitions": {
       "circular": "圆形扩散",
-      "xbox": "Xbox 开场",
-      "bloom": "Bloom"
+      "xbox": "Xbox 开场"
     },
     "tab": "设置",
     "title": "应用设置",
@@ -872,6 +871,14 @@
     "noComponents": "未找到组件。"
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "项目 {{number}}",
+      "archive": "归档",
+      "delete": "删除",
+      "archived": "项目已归档。",
+      "deleted": "项目已删除。",
+      "reset": "重置列表"
+    },
     "browseCategories": "探索原生界面组件和应用流程。选择一个类别，了解各个组件的用途并试用示例。",
     "categoryCount": "组件数：{{count}}",
     "categoryDescriptions": {
@@ -905,6 +912,7 @@
       "page": "页面为内容提供一致的框架、页头和间距。探索此标题、文本和占位元素布局。",
       "list": "列表在原生滚动容器中呈现各行。浏览示例组件，点按某行即可打开。",
       "list-item": "列表项将标题、辅助文本和图标组合在一个可点按的行中。点按以更新计数。",
+      "swipeable-list-item": "滑动列表项，然后轻点显示的操作以归档或删除该项。",
       "table": "表格按行列比较结构化数据。搜索、选择、排序和更新示例付款，或打开其详情。",
       "collapsible": "折叠区显示或隐藏相关内容。展开此示例以编辑输入框，再关闭并重新打开。",
       "refreshable-scroll-view": "下拉刷新让用户请求最新内容。在此示例中下拉以更新操作计数。",
@@ -919,6 +927,7 @@
       "popover": "弹出框在触发控件旁显示相关内容。打开此示例，再关闭以返回页面。",
       "bottom-sheet": "底部面板在当前页面上方显示重点内容。试用横幅、自定义标题操作、横向标签和滚动。",
       "alert": "提醒用于突出重要信息。点按按钮以显示一条信息提醒。",
+      "toast": "点按按钮即可显示一条简短消息。",
       "loading": "加载指示器表示工作正在进行。比较活动指示器和由滑块控制的进度。",
       "empty-state": "空状态解释缺少内容的原因，并提供下一步操作。试用创建、导入和了解更多的示例操作。",
       "skeleton": "骨架屏在加载内容时预留空间。这些静态占位元素代表一张图片和两行文本。",
@@ -1063,6 +1072,12 @@
         "disabled": "此输入框不可编辑。",
         "readOnly": "你可以选择并复制此参考信息。"
       }
+    },
+    "toast": {
+      "success": "更改已保存。",
+      "warning": "你正在离线操作。",
+      "info": "有新版本可用。",
+      "error": "无法保存更改。请重试。"
     },
     "tables": {
       "title": "付款",
@@ -1218,6 +1233,7 @@
       "page": "页面",
       "list": "列表",
       "list-item": "列表项",
+      "swipeable-list-item": "可滑动列表项",
       "table": "表格",
       "collapsible": "折叠区",
       "refreshable-scroll-view": "下拉刷新",
@@ -1232,6 +1248,7 @@
       "popover": "弹出框",
       "bottom-sheet": "底部面板",
       "alert": "提醒",
+      "toast": "轻提示",
       "loading": "加载",
       "empty-state": "空状态",
       "skeleton": "骨架屏",

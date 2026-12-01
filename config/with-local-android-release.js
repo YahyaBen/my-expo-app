@@ -15,10 +15,11 @@ module.exports = (config) => {
       comment: '//',
       newSrc: `if (System.getenv("LOCAL_ANDROID_RELEASE") == "1" && System.getenv("LOCAL_ANDROID_CXX_DIRECTORY")) {
     subprojects { nativeProject ->
-        if (nativeProject.name == "react-native-nitro-google-signin") {
+        if (nativeProject.file("CMakeLists.txt").isFile()) {
             nativeProject.plugins.withId("com.android.library") {
                 nativeProject.android.externalNativeBuild.cmake.buildStagingDirectory =
-                    rootProject.file(System.getenv("LOCAL_ANDROID_CXX_DIRECTORY") + "/g")
+                    rootProject.file(System.getenv("LOCAL_ANDROID_CXX_DIRECTORY") + "/lib/" + nativeProject.name)
+                nativeProject.android.defaultConfig.externalNativeBuild.cmake.arguments "-DCMAKE_OBJECT_PATH_MAX=240"
             }
         }
     }
@@ -44,6 +45,7 @@ module.exports = (config) => {
                     buildStagingDirectory file(System.getenv("LOCAL_ANDROID_CXX_DIRECTORY"))
                 }
             }
+            defaultConfig.externalNativeBuild.cmake.arguments "-DCMAKE_OBJECT_PATH_MAX=240"
         }
         signingConfigs {
             release {

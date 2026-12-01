@@ -80,6 +80,32 @@ module.exports = ({ config }) => {
       ['react-native-maps', { androidGoogleMapsApiKey, iosGoogleMapsApiKey }],
       ['expo-dev-client', { addGeneratedScheme: variant === 'development' }],
       ['expo-font', { fonts: headingFont.file ? [headingFont.file] : [] }],
+      [
+        'expo-widgets',
+        {
+          bundleIdentifier: `${brand.ios.bundleIdentifier}.ExpoWidgetsTarget`,
+          groupIdentifier: `group.${brand.ios.bundleIdentifier}`,
+          enableAndroid: true,
+          widgets: [
+            {
+              name: 'WelcomeWidget',
+              displayName: 'Counter',
+              description: 'Count up or down from your home screen.',
+              ios: {
+                supportedFamilies: ['systemSmall'],
+                initialLayout: './src/widgets/counter-widget.ios.tsx',
+              },
+              android: {
+                minWidth: 110,
+                targetCellWidth: 2,
+                targetCellHeight: 2,
+                resizeMode: 'none',
+                initialLayout: './src/widgets/counter-widget.android.tsx',
+              },
+            },
+          ],
+        },
+      ],
       ...(alternateIcons.length
         ? [
             [

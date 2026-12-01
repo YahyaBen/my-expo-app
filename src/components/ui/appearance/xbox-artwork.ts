@@ -8,38 +8,18 @@ const xboxPaths = [
   'm12.084 9.198c-3.962 3.503-9.477 8.73-8.632 11.218 2.174 2.213 5.198 3.584 8.542 3.584 3.493 0 6.637-1.496 8.826-3.883l.008-.009c.486-2.618-4.755-7.337-8.744-10.91z',
 ];
 
-// The three Bloom reveal contours in their original coordinate space.
-const bloomPaths = [
-  'M629 264L641 265L667 295L669 304L623 361L477 392L422 409L353 589L361 592L529 570L558 596L558 602L500 656L269 686L252 655L250 641L306 454L320 422L386 337Z',
-  'M719 360L728 360L737 368L754 390L755 400L672 641L628 688L378 774L367 772L350 752L349 743L378 689L506 668L570 618L639 424L623 388Z',
-  'M590 384L606 390L623 424L573 556L413 576L400 575L385 560L406 495L439 418Z',
-];
+const shape = { centerX: 12, centerY: 12, radius: 12, entryY: 16.2, coreRadius: 2.16 };
 
-const logos = {
-  xbox: { paths: xboxPaths, centerX: 12, centerY: 12, radius: 12, entryY: 16.2, coreRadius: 2.16 },
-  bloom: {
-    paths: bloomPaths,
-    centerX: 502,
-    centerY: 519,
-    radius: 255,
-    entryY: 482,
-    coreRadius: 70,
-  },
-};
-
-export type RevealLogo = keyof typeof logos;
-
-/** Build the selected mask only when the intro mounts. */
-export function createLogoArtwork(width: number, height: number, logo: RevealLogo) {
-  const shape = logos[logo];
+/** Build the Xbox mask only when the intro mounts. */
+export function createLogoArtwork(width: number, height: number) {
   const radius = Math.min(width, height) * 0.16;
   const centerX = width / 2;
   const centerY = height / 2;
   const scale = radius / shape.radius;
   const builder = Skia.PathBuilder.Make();
-  for (const segment of shape.paths) {
+  for (const segment of xboxPaths) {
     const source = Skia.Path.MakeFromSVGString(segment);
-    if (!source) throw new Error(`Invalid ${logo} logo path.`);
+    if (!source) throw new Error('Invalid Xbox logo path.');
     builder.addPath(
       source,
       Skia.Matrix()
@@ -55,7 +35,7 @@ export function createLogoArtwork(width: number, height: number, logo: RevealLog
     centerX,
     centerY,
     zoom: {
-      // The final viewport fits inside the Xbox lower lobe or the Bloom center gem.
+      // The final viewport fits inside the Xbox lower lobe.
       completionScale: ((Math.hypot(centerX, centerY) + 2) / (shape.coreRadius * scale)) * 1.08,
       entryY: (shape.entryY - shape.centerY) * scale,
     },

@@ -15,6 +15,7 @@ function launcherIcon(name, appearance) {
 
 const expoDarkIcon = launcherIcon('expo', 'dark');
 const expoLightIcon = launcherIcon('expo', 'light');
+const hyrkulSplashImage = './assets/images/hyrkul-h.png';
 
 module.exports = {
   // Default for local commands. APP_VARIANT / EAS build profiles can override it.
@@ -29,7 +30,7 @@ module.exports = {
     scheme: 'expomobiletemplate',
 
     // Store-visible version. Increase for incompatible native changes (OTA policy).
-    version: '1.0.17',
+    version: '1.0.21',
 
     // Default and alternate home-screen icons.
     icon: expoDarkIcon.image,
@@ -42,10 +43,10 @@ module.exports = {
       green: launcherIcon('javascript', 'dark'),
     },
     presentation: {
-      palette: 'bloom', // 'bloom', 'ux' or 'system'; saved user preferences take precedence.
+      palette: 'ux', // 'bloom', 'ux' or 'system'; saved user preferences take precedence.
       launch: 'branded', // 'minimal' or 'branded'.
       headingFont: 'system', // Registered ID in config/brand-assets.json.
-      launchArtwork: 'et', // Registered ID in config/brand-assets.json.
+      launchArtwork: 'hyrkul', // Registered ID in config/brand-assets.json.
     },
     ios: {
       // Production ID; variant identitySuffix is appended automatically.
@@ -55,17 +56,17 @@ module.exports = {
     android: {
       // Production ID; Firebase JSON must match the final package including suffix.
       package: 'com.hyrkul.mobiletemplate',
-      versionCode: 24, // Android build number; increase before another Play upload.
+      versionCode: 28, // Android build number; increase before another Play upload.
       adaptiveIcon: {
         foregroundImage: expoDarkIcon.foregroundImage,
         backgroundColor: expoDarkIcon.backgroundColor,
       },
     },
     splash: {
-      image: expoLightIcon.foregroundImage,
-      backgroundColor: expoLightIcon.backgroundColor,
-      darkImage: expoDarkIcon.foregroundImage,
-      darkBackgroundColor: expoDarkIcon.backgroundColor,
+      image: hyrkulSplashImage,
+      backgroundColor: '#FFFFFF', // UX Template light background.
+      darkImage: hyrkulSplashImage,
+      darkBackgroundColor: '#0A0A0A', // UX Template dark background.
     },
     eas: {
       owner: 'hyrkul', // Expo account / organization; optional.

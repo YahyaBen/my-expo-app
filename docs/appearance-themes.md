@@ -1,7 +1,7 @@
 # App Settings and appearance
 
-The selected brand's `presentation.palette` seeds Bloom (`bloom`, the template
-default), UX Template (`ux`) or System (`system`) in light and dark appearance. Settings
+The selected brand's `presentation.palette` seeds UX Template (`ux`, the template
+default), Bloom (`bloom`) or System (`system`) in light and dark appearance. Settings
 can override that default with a saved palette choice. System
 defines no app color overrides: Hosts leave their seed/tint unset, and native
 controls use SwiftUI or Material defaults. Explicit caller colors still apply.
@@ -41,9 +41,8 @@ Dark borders and input borders retain upstream white transparency (10% and 15%,
 rounded to 8-bit alpha). The existing app-only roles for disabled text, pressed
 actions, feedback containers, success, warning and info remain extensions.
 Normal and supporting text use separate colors. Faint text is reserved for
-unavailable content. The native splash uses the backgrounds in `config/app.js`.
-Bloom provides the default native splash and launcher icon. Changing either
-requires a new native build.
+unavailable content. The native H splash uses UX Template backgrounds set in
+`config/app.js`. Changing the native splash or launcher icon requires a new native build.
 
 `useAppTheme` also exposes `design` for component owners. UX uses the default
 mobile type ramp and native geometry. Native lists, toggles, pickers, padding
@@ -162,7 +161,7 @@ appearance restoration before accepting changes.
 
 Settings > Appearance > Theme transition offers the existing circular reveal,
 inspired by the [Telegram theme-switch demo](https://reactiive.io/demos/telegram-theme-switch),
-and Xbox intro. Xbox uses the supplied filled SVG over 2000 ms. Its flat logo fade and hold
+and Xbox intro. Xbox uses the supplied filled SVG over 850 ms. Its flat logo fade and hold
 follow the [2020 Series X startup reference](https://news.xbox.com/en-us/2020/05/07/xbox-20-20-inside-xbox-recap/),
 then the logo itself becomes the expanding mask revealing the live next theme.
 The artwork uses solid black or white.
@@ -173,7 +172,7 @@ Palette switches use that same source appearance. Both options share capture,
 motion preferences and cancellation behavior. Circular uses only the actual
 old/new app appearances and remains the default; the selected effect is
 saved for the next launch and applies to palette and color-mode switches.
-Unsupported saved transition values fall back to Circular.
+Saved Bloom transitions and other unsupported values fall back to Circular.
 The existing preference provider still saves the selection. Reduce Motion and
 live device appearance changes apply directly. Android's native Compose content
 is captured through `react-native-view-shot`; rebuild the development client after

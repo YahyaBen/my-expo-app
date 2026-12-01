@@ -287,8 +287,7 @@
     "themeTransition": "Transition du thème",
     "transitions": {
       "circular": "Circulaire",
-      "xbox": "Intro Xbox",
-      "bloom": "Bloom"
+      "xbox": "Intro Xbox"
     },
     "appIcon": "Icône de l’application",
     "appIconHint": "Balayez pour choisir une icône, puis touchez Appliquer.",
@@ -876,6 +875,14 @@
     "noComponents": "Aucun composant trouvé."
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "Élément {{number}}",
+      "archive": "Archiver",
+      "delete": "Supprimer",
+      "archived": "Élément archivé.",
+      "deleted": "Élément supprimé.",
+      "reset": "Réinitialiser la liste"
+    },
     "browseCategories": "Explorez les composants natifs et les parcours de l’app. Choisissez une catégorie pour comprendre le rôle de chaque composant et essayer ses exemples.",
     "categoryCount": "Composants : {{count}}",
     "categoryDescriptions": {
@@ -909,6 +916,7 @@
       "page": "Une page fournit un cadre, un en-tête et des espacements cohérents. Explorez cette composition de titre, texte et espace réservé.",
       "list": "Une liste présente des lignes dans un conteneur à défilement natif. Parcourez les composants et touchez une ligne pour l’ouvrir.",
       "list-item": "Une ligne de liste réunit titre, texte secondaire et icône dans une zone interactive. Touchez-la pour incrémenter le compteur.",
+      "swipeable-list-item": "Balayez une ligne, puis touchez l’action affichée pour archiver ou supprimer l’élément.",
       "table": "Les tableaux comparent des données en lignes et colonnes. Recherchez, sélectionnez, triez et modifiez des paiements fictifs ou ouvrez leurs détails.",
       "collapsible": "Un volet repliable affiche ou masque du contenu associé. Dépliez cet exemple pour modifier un champ, puis refermez-le et rouvrez-le.",
       "refreshable-scroll-view": "Le geste d’actualisation demande du contenu à jour. Tirez vers le bas dans cet exemple pour incrémenter le compteur.",
@@ -923,6 +931,7 @@
       "popover": "Une fenêtre contextuelle affiche du contenu près de son déclencheur. Ouvrez cet exemple, puis fermez-le pour revenir à la page.",
       "bottom-sheet": "Les panneaux présentent du contenu ciblé au-dessus de l’écran actuel. Essayez une bannière, des actions d’en-tête, des puces horizontales et le défilement.",
       "alert": "Une alerte attire l’attention sur un message important. Touchez le bouton pour afficher une alerte d’information.",
+      "toast": "Touchez un bouton pour afficher un message bref.",
       "loading": "Les indicateurs de chargement signalent un travail en cours. Comparez un indicateur d’activité et une progression réglable par curseur.",
       "empty-state": "Un état vide explique l’absence de contenu et propose une suite. Essayez les actions de création, d’import et d’information.",
       "skeleton": "Les squelettes réservent la place du contenu en chargement. Ces espaces statiques représentent une image et deux lignes de texte.",
@@ -1067,6 +1076,12 @@
         "disabled": "La modification de ce champ est indisponible.",
         "readOnly": "Vous pouvez sélectionner et copier cette référence."
       }
+    },
+    "toast": {
+      "success": "Vos modifications ont été enregistrées.",
+      "warning": "Vous travaillez hors ligne.",
+      "info": "Une nouvelle version est disponible.",
+      "error": "Vos modifications n’ont pas pu être enregistrées. Réessayez."
     },
     "tables": {
       "title": "Paiements",
@@ -1222,6 +1237,7 @@
       "page": "Page",
       "list": "Liste",
       "list-item": "Élément de liste",
+      "swipeable-list-item": "Élément de liste à balayer",
       "table": "Tableau",
       "collapsible": "Section dépliable",
       "refreshable-scroll-view": "Actualisation par glissement",
@@ -1236,6 +1252,7 @@
       "popover": "Fenêtre contextuelle",
       "bottom-sheet": "Panneau inférieur",
       "alert": "Alerte",
+      "toast": "Notification éphémère",
       "loading": "Chargement",
       "empty-state": "État vide",
       "skeleton": "Squelette",

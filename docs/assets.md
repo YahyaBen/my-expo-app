@@ -11,7 +11,13 @@ or full brand manifests.
 
 | Brand      | Heading font             | Registered launch artwork | Launch mode |
 | ---------- | ------------------------ | ------------------------- | ----------- |
-| `template` | Native system typography | `et`                      | Branded     |
+| `template` | Native system typography | `hyrkul`                  | Branded     |
+
+The native splash displays `assets/images/hyrkul-h.png`, rendered from the
+opening frame of `assets/animations/hyrkul-reveal__yes.lottie`. Both assets have
+transparent backgrounds. The launch screen plays the HYRKUL reveal once and
+uses the active theme behind it. The native splash uses the UX Template light
+and dark backgrounds from `config/app.js`.
 
 `assets/animations/ET.lottie` is the source artwork. Its native exports,
 `ET-light.lottie` and `ET-dark.lottie`, use outlined letters from its embedded

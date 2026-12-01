@@ -1,6 +1,6 @@
 import { AlertHost, AppearanceTransition, LaunchScreen } from '@components/ui';
 import { useFonts } from 'expo-font';
-import { Stack, ThemeProvider, useRootNavigationState, useSegments } from 'expo-router';
+import { Stack, ThemeProvider, useRootNavigationState } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -18,6 +18,7 @@ import {
   useAppearanceSettings,
   useMotionReady,
 } from '@/context/theme.context';
+import { ToastProvider } from '@/context/toast.context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useAppActive, useAppReducedMotion } from '@/hooks/use-motion-enabled';
 import { useAppTheme } from '@/hooks/use-theme';
@@ -31,7 +32,6 @@ export { ErrorBoundary } from 'expo-router';
 export const unstable_settings = { anchor: 'index' };
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
-SplashScreen.setOptions({ duration: 0, fade: false });
 const brand = getAppBrand();
 const brandFonts = getBrandFonts(brand);
 configurePerformance(brand.variant);
@@ -69,17 +69,36 @@ function RootLayoutContent({ fontsReady }: Readonly<{ fontsReady: boolean }>) {
   const colorScheme = useColorScheme();
   const { colors } = useAppTheme(colorScheme);
   const active = useAppActive();
-  const [segment] = useSegments();
+  const reducedMotion = useAppReducedMotion();
   const [showLaunchScreen, setShowLaunchScreen] = useState(true);
   const [initialLayoutReady, setInitialLayoutReady] = useState(false);
   const onInitialLayout = useCallback(() => setInitialLayoutReady(true), []);
   const finishLaunchScreen = useCallback(() => setShowLaunchScreen(false), []);
-  const revealLaunchScreen = useCallback(() => SplashScreen.hide(), []);
+  const revealLaunchScreen = useCallback(() => {
+    const fade = brand.presentation.launch === 'branded' && motionReady && !reducedMotion;
+    SplashScreen.setOptions({ duration: fade ? 180 : 0, fade });
+    SplashScreen.hide();
+  }, [motionReady, reducedMotion]);
   const preferencesReady =
     appearanceReady && languageReady && motionReady && devicePreferencesReady;
   const resourcesReady = fontsReady && preferencesReady;
   const interactive = resourcesReady && initialLayoutReady && !showLaunchScreen;
-  const notificationPromptReady = interactive && active && segment !== 'onboarding';
+
+  useEffect(() => {
+    if (!interactive || Platform.OS !== 'ios' || parseInt(Platform.Version, 10) < 17) return;
+    let disposed = false;
+    // WidgetKit button intents need a stored timeline entry to update the count.
+    void import('@/widgets/counter-widget.ios')
+      .then(async ({ default: counterWidget }) => {
+        if (disposed) return;
+        const timeline = await counterWidget.getTimeline();
+        if (!disposed && timeline.length === 0) counterWidget.updateSnapshot({ count: 0 });
+      })
+      .catch(() => console.warn('[Widgets] Could not initialize the counter.'));
+    return () => {
+      disposed = true;
+    };
+  }, [interactive]);
 
   useEffect(() => {
     if (!interactive || Platform.OS !== 'android' || !brand.pushNotifications) return;
@@ -95,7 +114,7 @@ function RootLayoutContent({ fontsReady }: Readonly<{ fontsReady: boolean }>) {
   }, [interactive]);
 
   useEffect(() => {
-    if (!notificationPromptReady) return;
+    if (!interactive || !active) return;
     let disposed = false;
     void import('@/lib/device-permissions')
       .then(async ({ requestStartupNotificationPermission }) => {
@@ -115,7 +134,7 @@ function RootLayoutContent({ fontsReady }: Readonly<{ fontsReady: boolean }>) {
     return () => {
       disposed = true;
     };
-  }, [notificationPromptReady]);
+  }, [interactive, active]);
 
   useEffect(() => {
     if (appearanceReady)
@@ -141,7 +160,9 @@ function RootLayoutContent({ fontsReady }: Readonly<{ fontsReady: boolean }>) {
         <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
         <PerformanceReadyContext.Provider value={interactive}>
           <StartupLayoutContext.Provider value={onInitialLayout}>
-            <AppNavigator ready={resourcesReady} />
+            <ToastProvider>
+              <AppNavigator ready={resourcesReady} />
+            </ToastProvider>
           </StartupLayoutContext.Provider>
         </PerformanceReadyContext.Provider>
         {showLaunchScreen && appearanceReady ? (

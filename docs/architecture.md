@@ -104,10 +104,11 @@ permission response or store-update check. Reduced motion and activity state
 remain shared native capabilities. Native stack transitions use the existing
 platform options.
 
-After launch, the root requests notification permission on iOS and Android while
-the app is active. It asks once per app session only when permission is undetermined;
-previous grants or denials do not prompt or open device settings. Android creates
-the notification channel before requesting permission.
+After launch, the root requests notification permission while the app is active,
+including on the first onboarding screen. iOS asks when authorization is
+undetermined. Android creates the notification channel before requesting and
+remembers completed requests because Expo can report `denied` before the first
+request. Startup skips granted or blocked permissions and never opens device settings.
 Android builds with push configured also set Expo's notification presentation
 handler after launch without fetching a token. Settings reads a
 selectable Expo push token while visible after notification permission is granted.

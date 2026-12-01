@@ -28,7 +28,15 @@ export const componentCategories = [
   {
     id: 'data',
     icon: { ios: 'list.bullet', android: 'list' },
-    components: ['charts', 'list', 'list-item', 'table', 'collapsible', 'refreshable-scroll-view'],
+    components: [
+      'charts',
+      'list',
+      'list-item',
+      'swipeable-list-item',
+      'table',
+      'collapsible',
+      'refreshable-scroll-view',
+    ],
   },
   {
     id: 'media',
@@ -49,7 +57,7 @@ export const componentCategories = [
   {
     id: 'feedback',
     icon: { ios: 'exclamationmark.circle', android: 'error_outline' },
-    components: ['badge', 'alert', 'loading', 'empty-state', 'skeleton'],
+    components: ['badge', 'alert', 'toast', 'loading', 'empty-state', 'skeleton'],
   },
   {
     id: 'flows',
@@ -87,12 +95,14 @@ const icons: Partial<Record<ComponentId, IconName>> = {
   'text-input': { ios: 'pencil', android: 'edit' },
   icon: { ios: 'star', android: 'star' },
   list: { ios: 'list.bullet', android: 'list' },
+  'swipeable-list-item': { ios: 'list.bullet', android: 'list' },
   'dropdown-menu': { ios: 'list.bullet.rectangle', android: 'menu' },
   table: { ios: 'tablecells', android: 'table_chart' },
   charts: { ios: 'chart.xyaxis.line', android: 'show_chart' },
   'circular-carousel': { ios: 'photo.circle', android: 'photo' },
   'google-map': { ios: 'map', android: 'map' },
   alert: { ios: 'exclamationmark.circle', android: 'error_outline' },
+  toast: { ios: 'bell.badge', android: 'notifications' },
   'empty-state': { ios: 'folder', android: 'folder_open' },
   appearance: { ios: 'circle.lefthalf.filled', android: 'contrast' },
   auth: { ios: 'lock', android: 'lock' },

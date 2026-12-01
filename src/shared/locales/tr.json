@@ -284,8 +284,7 @@
     "themeTransition": "Tema geçişi",
     "transitions": {
       "circular": "Dairesel",
-      "xbox": "Xbox açılışı",
-      "bloom": "Bloom"
+      "xbox": "Xbox açılışı"
     },
     "tab": "Ayarlar",
     "title": "Uygulama Ayarları",
@@ -881,6 +880,14 @@
     "noComponents": "Bileşen bulunamadı."
   },
   "componentCatalog": {
+    "swipeableList": {
+      "item": "Öğe {{number}}",
+      "archive": "Arşivle",
+      "delete": "Sil",
+      "archived": "Öğe arşivlendi.",
+      "deleted": "Öğe silindi.",
+      "reset": "Listeyi sıfırla"
+    },
     "browseCategories": "Yerel arayüz bileşenlerini ve uygulama akışlarını keşfedin. Bileşenleri tanımak ve örnekleri denemek için kategori seçin.",
     "categoryCount": "Bileşen: {{count}}",
     "categoryDescriptions": {
@@ -914,6 +921,7 @@
       "page": "Sayfa tutarlı çerçeve, başlık ve boşluk sağlar. Başlık, metin ve yer tutucu düzenini keşfedin.",
       "list": "Liste, yerel kaydırma alanında satırlar sunar. Örnek bileşenleri gezin ve açmak için satıra dokunun.",
       "list-item": "Liste öğesi başlık, destek metni ve simgeyi dokunulabilir satırda toplar. Sayacı değiştirmek için dokunun.",
+      "swipeable-list-item": "Satırı kaydırın ve öğeyi arşivlemek veya silmek için görünen işleme dokunun.",
       "table": "Tablolar yapılandırılmış veriyi satır ve sütunlarla karşılaştırır. Örnek ödemeleri arayın, seçin, sıralayın, güncelleyin veya ayrıntıları açın.",
       "collapsible": "Açılır bölüm ilgili içeriği gösterir veya gizler. Açıp bir alanı düzenleyin, sonra kapatıp yeniden açın.",
       "refreshable-scroll-view": "Çekerek yenileme yeni içerik ister. İşlem sayısını güncellemek için aşağı çekin.",
@@ -928,6 +936,7 @@
       "popover": "Açılır pencere tetikleyicinin yanında ilgili içeriği gösterir. Açın ve sayfaya dönmek için kapatın.",
       "bottom-sheet": "Alt paneller geçerli ekranın üzerinde odaklanmış içerik gösterir. Bannerı, özel başlık işlemlerini, yatay çipleri ve kaydırmayı deneyin.",
       "alert": "Uyarı önemli mesaja dikkat çeker. Bilgi uyarısı için düğmeye dokunun.",
+      "toast": "Kısa bir mesaj göstermek için bir düğmeye dokunun.",
       "loading": "Yükleme göstergeleri işin sürdüğünü belirtir. Etkinlik göstergesini ve kaydırıcı kontrollü ilerlemeyi karşılaştırın.",
       "empty-state": "Boş durum eksik içeriği açıklar ve sonraki adımı sunar. Oluştur, içe aktar ve bilgi işlemlerini deneyin.",
       "skeleton": "İskeletler içerik yüklenirken yer ayırır. Bu sabit yer tutucular bir görseli ve iki satırı temsil eder.",
@@ -1076,6 +1085,12 @@
         "disabled": "Bu alan düzenlenemez.",
         "readOnly": "Bu bilgiyi seçip kopyalayabilirsiniz."
       }
+    },
+    "toast": {
+      "success": "Değişiklikleriniz kaydedildi.",
+      "warning": "Çevrimdışı çalışıyorsunuz.",
+      "info": "Yeni bir sürüm mevcut.",
+      "error": "Değişiklikleriniz kaydedilemedi. Tekrar deneyin."
     },
     "tables": {
       "title": "Ödemeler",
@@ -1231,6 +1246,7 @@
       "page": "Sayfa",
       "list": "Liste",
       "list-item": "Liste öğesi",
+      "swipeable-list-item": "Kaydırılabilir liste öğesi",
       "table": "Tablo",
       "collapsible": "Daraltılabilir bölüm",
       "refreshable-scroll-view": "Çekerek yenileme",
@@ -1245,6 +1261,7 @@
       "popover": "Açılır pencere",
       "bottom-sheet": "Alt panel",
       "alert": "Uyarı",
+      "toast": "Kısa bildirim",
       "loading": "Yükleme",
       "empty-state": "Boş durum",
       "skeleton": "İskelet",
