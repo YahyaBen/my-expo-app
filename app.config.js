@@ -64,7 +64,9 @@ module.exports = ({ config }) => {
     },
     plugins: [
       ...(config.plugins ?? []),
-      ...(process.env.LOCAL_ANDROID_RELEASE === '1' ? ['./config/with-local-android-release'] : []),
+      ...(process.env.LOCAL_ANDROID_RELEASE === '1'
+        ? ['./config/plugins/android-local-release']
+        : []),
       ...(googleIosClientId
         ? [
             [

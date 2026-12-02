@@ -1,14 +1,10 @@
-import { AUTH_STATUS, type AuthStatus } from '@/constants/auth.constant';
+import { AUTH_STATUS } from '@/constants/auth.constant';
 import { useAuthContext } from '@/context/auth.context';
 
-export function authAccess(status: AuthStatus) {
+export function useAuthGuards() {
+  const { status } = useAuthContext();
   return {
     requireAuth: status === AUTH_STATUS.AUTHENTICATED,
-    requireNoAuth: status === AUTH_STATUS.UNAUTHENTICATED,
     restoring: status === AUTH_STATUS.UNKNOWN,
   };
-}
-
-export function useAuthGuards() {
-  return authAccess(useAuthContext().status);
 }

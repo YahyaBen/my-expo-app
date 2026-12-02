@@ -17,10 +17,7 @@ import type {
   TokenResponse,
 } from '@/types/auth.types';
 
-const authClient = createApiClient({
-  includeAuth: false,
-  skipInterceptor: true,
-});
+const authClient = createApiClient({ includeAuth: false });
 
 type ApiReadOptions = Pick<ApiRequestOptions, 'signal' | 'timeoutMs'>;
 

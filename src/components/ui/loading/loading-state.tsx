@@ -80,17 +80,6 @@ export type ContentQuery<T> = Pick<
   'data' | 'error' | 'fetchStatus' | 'isFetching' | 'isEnabled'
 > & { refetch: () => unknown };
 
-function resolvedQueryContent(
-  data: unknown,
-  empty: boolean | undefined,
-  emptyContent: ReactNode,
-  children: ReactNode,
-) {
-  if (data === undefined) return null;
-  if (empty) return emptyContent;
-  return children;
-}
-
 export function QueryContent<T>({
   query,
   empty,
@@ -111,6 +100,18 @@ export function QueryContent<T>({
   children: ReactNode;
 }>) {
   const { t } = useTranslation();
+  let content = children;
+  if (query.data === undefined) {
+    content = null;
+  } else if (empty) {
+    content = emptyState ?? (
+      <EmptyState
+        title={emptyMessage ?? t('query.empty')}
+        description={t('query.emptyHint')}
+        testID={testID ? `${testID}-empty` : 'query-empty'}
+      />
+    );
+  }
   return (
     <Column spacing={spacing.lg} testID={testID}>
       {query.error ? (
@@ -145,18 +146,7 @@ export function QueryContent<T>({
           {query.isEnabled ? t('query.waiting') : (disabledMessage ?? t('query.disabled'))}
         </Text>
       ) : null}
-      {resolvedQueryContent(
-        query.data,
-        empty,
-        emptyState ?? (
-          <EmptyState
-            title={emptyMessage ?? t('query.empty')}
-            description={t('query.emptyHint')}
-            testID={testID ? `${testID}-empty` : 'query-empty'}
-          />
-        ),
-        children,
-      )}
+      {content}
     </Column>
   );
 }

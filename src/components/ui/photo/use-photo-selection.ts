@@ -32,16 +32,17 @@ export function usePhotoSelection<T extends { id: string; label: string } = Phot
 
   function updateSelection(index: number) {
     const nextIndex = Math.max(0, Math.min(index, items.length - 1));
-    if (nextIndex === selectedIndex.current) return;
-    selectedIndex.current = nextIndex;
-    setActiveIndex(nextIndex);
-    onSelectionFeedback?.();
-    onIndexChange?.(nextIndex, items[nextIndex]);
+    if (nextIndex !== selectedIndex.current) {
+      selectedIndex.current = nextIndex;
+      setActiveIndex(nextIndex);
+      onSelectionFeedback?.();
+      onIndexChange?.(nextIndex, items[nextIndex]);
+    }
+    return nextIndex;
   }
 
   function selectPhoto(index: number) {
-    const nextIndex = Math.max(0, Math.min(index, items.length - 1));
-    updateSelection(nextIndex);
+    const nextIndex = updateSelection(index);
     scrollRef.current?.scrollToOffset({ offset: nextIndex * itemWidth, animated: !reducedMotion });
   }
 

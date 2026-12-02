@@ -21,14 +21,7 @@ import {
   type InternalAxiosRequestConfig,
 } from 'axios';
 
-export const HTTP_METHOD = {
-  DELETE: 'DELETE',
-  GET: 'GET',
-  PATCH: 'PATCH',
-  POST: 'POST',
-  PUT: 'PUT',
-} as const;
-type HttpMethod = (typeof HTTP_METHOD)[keyof typeof HTTP_METHOD];
+type HttpMethod = 'DELETE' | 'GET' | 'PATCH' | 'POST' | 'PUT';
 type QueryParamValue = boolean | number | string;
 type RetryableAxiosRequestConfig = InternalAxiosRequestConfig & {
   _retry?: boolean;
@@ -230,16 +223,7 @@ async function attachRequestMetadata(config: InternalAxiosRequestConfig, include
   return config;
 }
 
-export function createAxiosInstance(
-  baseURL: string | undefined,
-  {
-    includeAuth = true,
-    skipInterceptor = false,
-  }: {
-    includeAuth?: boolean;
-    skipInterceptor?: boolean;
-  } = {},
-): AxiosInstance {
+function createAxiosInstance(baseURL: string | undefined, includeAuth: boolean): AxiosInstance {
   const instance = create({
     timeout: DEFAULT_API_TIMEOUT_MS,
     transitional: { clarifyTimeoutError: true },
@@ -269,7 +253,7 @@ export function createAxiosInstance(
         assertSessionVersion(originalConfig._authVersion);
       }
 
-      if (!skipInterceptor && includeAuth && isUnauthorized && originalConfig) {
+      if (includeAuth && isUnauthorized && originalConfig) {
         try {
           const version = originalConfig._authVersion;
           // Only handle errors for requests belonging to the current session.
@@ -326,18 +310,13 @@ async function requestData<TResponse, TBody = unknown>(
 export function createApiClient({
   baseUrl,
   includeAuth = true,
-  skipInterceptor = false,
 }: {
   baseUrl?: string;
   includeAuth?: boolean;
-  skipInterceptor?: boolean;
 } = {}) {
   let instance: AxiosInstance | undefined;
   const getInstance = () => {
-    instance ??= createAxiosInstance(baseUrl, {
-      includeAuth,
-      skipInterceptor,
-    });
+    instance ??= createAxiosInstance(baseUrl, includeAuth);
     return instance;
   };
 

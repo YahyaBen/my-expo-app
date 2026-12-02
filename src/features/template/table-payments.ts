@@ -1,12 +1,11 @@
 export type PaymentStatus = 'success' | 'processing' | 'failed';
-export type PaymentHistoryEvent = 'created' | PaymentStatus;
 
 export type ExamplePayment = {
   id: string;
   email: string;
   amount: number;
   status: PaymentStatus;
-  history: readonly PaymentHistoryEvent[];
+  history: readonly ('created' | PaymentStatus)[];
 };
 
 export const paymentBadgeVariants = {
@@ -57,15 +56,10 @@ export const initialPayments: readonly ExamplePayment[] = [
 export function paymentDetails(id?: string, historySnapshot?: string): ExamplePayment | undefined {
   const payment = initialPayments.find((row) => row.id === id);
   if (!payment || !historySnapshot) return payment;
-  const events = historySnapshot.split(',');
-  const status = events[events.length - 1];
-  if (
-    events[0] !== 'created' ||
-    !events.slice(1).every(isPaymentStatus) ||
-    !isPaymentStatus(status)
-  )
+  const [first, ...statuses] = historySnapshot.split(',');
+  if (first !== 'created' || statuses.length === 0 || !statuses.every(isPaymentStatus))
     return payment;
-  return { ...payment, status, history: ['created', ...events.slice(1).filter(isPaymentStatus)] };
+  return { ...payment, status: statuses[statuses.length - 1], history: ['created', ...statuses] };
 }
 
 function isPaymentStatus(value: string): value is PaymentStatus {

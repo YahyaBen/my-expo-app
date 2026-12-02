@@ -22,6 +22,8 @@ import { PhotoScrollView } from '../photo/photo-scroll-view';
 import { usePhotoSelection } from '../photo/use-photo-selection';
 
 const opacityInput = [-3, -2, 0, 1] as const;
+const motionInput = [-2, -1, 0, 1] as const;
+const reducedOpacityInput = [-1, 0, 1] as const;
 const opacityOutput = [0, 1, 1, 1] as const;
 const scaleOutput = [0.88, 0.94, 1, 1] as const;
 const reducedOpacityOutput = [0, 1, 0] as const;
@@ -66,7 +68,6 @@ function StoryListContent({
   const width = Math.max(1, availableWidth);
   const cardWidth = Math.max(1, Math.min(width, requestedItemWidth ?? width * 0.9));
   const height = Math.max(1, requestedHeight ?? Math.min(width * 1.15, 480));
-  const cardHeight = height;
   const {
     scrollRef,
     selectedIndex,
@@ -106,7 +107,7 @@ function StoryListContent({
                 item={item}
                 index={index}
                 width={cardWidth}
-                height={cardHeight}
+                height={height}
                 inset={(width - cardWidth) / 4}
                 scrollOffset={scrollOffset}
                 rtl={rtl}
@@ -151,22 +152,21 @@ function PhotoCard({
   testID: string;
 }>) {
   const colors = useThemeColors(useHostColorScheme());
-  const insetX = inset;
-  // Stable captures avoid both per-frame arrays and mapper restarts after selection changes.
-  const { range, reducedRange, translateXOutput } = useMemo(
-    () => ({
-      range: [index - 2, index - 1, index, index + 1],
-      reducedRange: [index - 1, index, index + 1],
-      translateXOutput: [inset * 4, inset * 2, 0, -width - inset * 2],
-    }),
-    [index, inset, width],
+  const translateXOutput = useMemo(
+    () => [inset * 4, inset * 2, 0, -width - inset * 2],
+    [inset, width],
   );
   const animatedStyle = useAnimatedStyle(() => {
     const position = scrollOffset.get() / width;
     const distance = position - index;
     if (reducedMotion) {
       return {
-        opacity: interpolate(position, reducedRange, reducedOpacityOutput, Extrapolation.CLAMP),
+        opacity: interpolate(
+          distance,
+          reducedOpacityInput,
+          reducedOpacityOutput,
+          Extrapolation.CLAMP,
+        ),
         transform: [
           { translateX: distance * width * (rtl ? -1 : 1) },
           { translateY: 0 },
@@ -183,10 +183,10 @@ function PhotoCard({
       transform: [
         {
           translateX:
-            (distance * width + interpolatePhotoMotion(position, range, translateXOutput)) *
+            (distance * width + interpolatePhotoMotion(distance, motionInput, translateXOutput)) *
             (rtl ? -1 : 1),
         },
-        { scale: interpolatePhotoMotion(position, range, scaleOutput) },
+        { scale: interpolatePhotoMotion(distance, motionInput, scaleOutput) },
       ],
     };
   });
@@ -196,13 +196,11 @@ function PhotoCard({
         {
           position: 'absolute',
           top: 0,
-          left: rtl ? undefined : insetX,
-          right: rtl ? insetX : undefined,
-          width: width,
-          height: height,
+          left: rtl ? undefined : inset,
+          right: rtl ? inset : undefined,
+          width,
+          height,
           borderRadius: radii.card,
-          borderWidth: 0,
-          borderColor: colors.background,
           overflow: 'hidden',
           backgroundColor: colors.surfaceVariant,
         },

@@ -34,8 +34,3 @@ export const verifyEmailSchema = z.object({
     .trim()
     .regex(/^\d{6}$/, 'auth.codeInvalid'),
 });
-
-export type LoginFormValues = z.infer<typeof loginSchema>;
-export type RegisterFormValues = z.infer<typeof registerSchema>;
-export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
-export type VerifyEmailFormValues = z.infer<typeof verifyEmailSchema>;

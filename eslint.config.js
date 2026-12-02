@@ -117,6 +117,7 @@ module.exports = defineConfig([
     ignores: [
       'Reference/**',
       'dist/**',
+      'graphify-out/**',
       'android/**',
       'ios/**',
       '.expo/**',

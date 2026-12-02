@@ -125,8 +125,7 @@ function CircularCarouselContent<T extends CircularCarouselItem>({
             selectedIndex={selectedIndex}
             scrollOffset={scrollOffset}
             onIndexChange={(index) => {
-              const next = Math.max(0, Math.min(index, items.length - 1));
-              updateSelection(next);
+              const next = updateSelection(index);
               onSelectionSettled?.(next, items[next]);
             }}
             onPreviewIndexChange={

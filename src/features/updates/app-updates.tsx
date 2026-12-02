@@ -81,47 +81,42 @@ export function AppUpdatesProvider({
   const checkForUpdates = useCallback(async () => {
     if ((!otaEnabled && !storeEnabled) || !begin('check')) return;
     lastCheckStartedAt.current = Date.now();
+    async function checkOta() {
+      if (!otaEnabled) return;
+      try {
+        const result = await Updates.checkForUpdateAsync();
+        const available = result.isAvailable || result.isRollBackToEmbedded;
+        if (mounted.current)
+          setOtaStatus((status) =>
+            status === 'ready' ? status : available ? 'available' : 'current',
+          );
+      } catch {
+        if (mounted.current)
+          setOtaStatus((status) =>
+            status === 'available' || status === 'ready' ? status : 'error',
+          );
+      }
+    }
+
+    async function checkStore() {
+      if (!storeEnabled) return;
+      try {
+        const result = await checkStoreUpdate();
+        if (!mounted.current) return;
+        setStoreVersion(result.version);
+        setStoreStatus(result.available ? 'available' : 'current');
+      } catch {
+        if (mounted.current)
+          setStoreStatus((status) => (status === 'available' ? status : 'error'));
+      }
+    }
+
     // Failures are independent: an offline store must not hide an available OTA update.
-    await Promise.allSettled([
-      ...(otaEnabled
-        ? [
-            Updates.checkForUpdateAsync().then(
-              (result) => {
-                if (mounted.current)
-                  setOtaStatus((status) =>
-                    status === 'ready'
-                      ? status
-                      : result.isAvailable || result.isRollBackToEmbedded
-                        ? 'available'
-                        : 'current',
-                  );
-              },
-              () => {
-                if (mounted.current)
-                  setOtaStatus((status) =>
-                    status === 'available' || status === 'ready' ? status : 'error',
-                  );
-              },
-            ),
-          ]
-        : []),
-      ...(storeEnabled
-        ? [
-            checkStoreUpdate().then(
-              (result) => {
-                if (!mounted.current) return;
-                setStoreVersion(result.version);
-                setStoreStatus(result.available ? 'available' : 'current');
-              },
-              () => {
-                if (mounted.current)
-                  setStoreStatus((status) => (status === 'available' ? status : 'error'));
-              },
-            ),
-          ]
-        : []),
-    ]);
-    finish();
+    try {
+      await Promise.all([checkOta(), checkStore()]);
+    } finally {
+      finish();
+    }
   }, [begin, finish, otaEnabled, storeEnabled]);
 
   useEffect(() => {

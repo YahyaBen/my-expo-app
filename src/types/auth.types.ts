@@ -8,7 +8,7 @@ import type {
 export type DeviceMetadata = {
   /** @minLength 8 @maxLength 200 */
   deviceInstallationId: string;
-  platform?: 'ios' | 'android' | 'web' | 'windows' | string;
+  platform?: string;
   deviceName?: string;
   osVersion?: string;
   appVersion?: string;

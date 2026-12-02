@@ -47,10 +47,10 @@ async function main() {
   if (!values.credentials || !values.keystore || !values.output) {
     throw new Error('Required options: --credentials <markdown> --keystore <jks> --output <aab>.');
   }
-  const credentials = fs.readFileSync(path.resolve(values.credentials), 'utf8');
+  const credentials = fs.readFileSync(path.resolve(values.credentials), 'utf8').split(/\r?\n/);
   function field(label) {
     const prefix = `- ${label}:`;
-    const line = credentials.split(/\r?\n/).find((entry) => entry.trimStart().startsWith(prefix));
+    const line = credentials.find((entry) => entry.trimStart().startsWith(prefix));
     const value = line
       ?.slice(line.indexOf(':') + 1)
       .trim()
@@ -87,22 +87,6 @@ async function main() {
   const secrets = [env.LOCAL_ANDROID_KEYSTORE_PASSWORD, env.LOCAL_ANDROID_KEY_PASSWORD];
   const redact = (value) =>
     secrets.reduce((text, secret) => text.replaceAll(secret, '[redacted]'), value);
-  const signingCheck = spawnSync(
-    bin('keytool'),
-    [
-      '-list',
-      '-keystore',
-      keystore,
-      '-alias',
-      env.LOCAL_ANDROID_KEY_ALIAS,
-      '-storepass:env',
-      'LOCAL_ANDROID_KEYSTORE_PASSWORD',
-    ],
-    { env, encoding: 'utf8' },
-  );
-  if (signingCheck.status !== 0) throw new Error('Unable to open the supplied keystore and alias.');
-  console.log('Signing keystore and alias verified.');
-
   function certificate(args) {
     const result = spawnSync(bin('keytool'), args, { env, encoding: 'utf8' });
     const encoded = result.stdout?.match(
@@ -121,6 +105,7 @@ async function main() {
     '-storepass:env',
     'LOCAL_ANDROID_KEYSTORE_PASSWORD',
   ]);
+  console.log('Signing keystore and alias verified.');
 
   const logDirectory = path.join(projectRoot, '.expo', 'local-release');
   fs.mkdirSync(logDirectory, { recursive: true });

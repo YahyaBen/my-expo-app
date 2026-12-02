@@ -16,7 +16,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import {
   componentCategories,
-  componentIds,
+  componentCatalog,
   type ComponentCategoryId,
 } from '@/features/template/component-catalog';
 import { useThemeColors } from '@/hooks/use-theme';
@@ -75,7 +75,7 @@ export default function DiscoverScreen({
               </UniversalTextContent>
               <UniversalTextContent variant="body" textStyle={{ color: colors.surface }}>
                 {t('discover.featured.description', {
-                  total: componentIds.length,
+                  total: componentCatalog.length,
                   categories: componentCategories.length,
                 })}
               </UniversalTextContent>

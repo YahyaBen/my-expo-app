@@ -17,5 +17,3 @@ export const passwordResetSchema = z
 export function isValidPasswordResetChallengeId(value: unknown): value is string {
   return typeof value === 'string' && z.uuid().safeParse(value).success;
 }
-
-export type PasswordResetFormValues = z.infer<typeof passwordResetSchema>;

@@ -175,7 +175,6 @@ function PhotoCard({
   testID: string;
 }>) {
   const colors = useThemeColors(useHostColorScheme());
-  const insetX = inset;
   const translateYOutput = useMemo(
     // Clear the viewport before hiding the outgoing card, including its scaled edge.
     () => [65, 35, 0, -height * scaleOutput[3] - spacing.xl],
@@ -219,8 +218,8 @@ function PhotoCard({
         {
           position: 'absolute',
           top: spacing.xl,
-          left: rtl ? undefined : insetX,
-          right: rtl ? insetX : undefined,
+          left: rtl ? undefined : inset,
+          right: rtl ? inset : undefined,
           width,
           height,
         },

@@ -28,10 +28,7 @@ import {
 
 const paymentStatuses = ['success', 'processing', 'failed'] as const;
 
-export function TableExamples({
-  contentWidth,
-  readOnly = false,
-}: Readonly<{ contentWidth: number; readOnly?: boolean }>) {
+export function TableExamples({ contentWidth }: Readonly<{ contentWidth: number }>) {
   const { t, i18n } = useTranslation();
   const colors = useThemeColors(useHostColorScheme());
   const [payments, setPayments] = useState(initialPayments);
@@ -123,7 +120,7 @@ export function TableExamples({
   ];
 
   function updateStatus(payment: ExamplePayment, status: PaymentStatus) {
-    if (readOnly || payment.status === status) return;
+    if (payment.status === status) return;
     setPayments((current) =>
       current.map((row) =>
         row.id === payment.id && row.status !== status
@@ -173,17 +170,15 @@ export function TableExamples({
         rows={visiblePayments}
         columns={columns}
         keyExtractor={(payment) => payment.id}
-        onRowPress={readOnly ? undefined : openDetails}
+        onRowPress={openDetails}
         rowAccessibilityLabel={(payment) =>
           t('componentCatalog.tables.openDetails', { id: payment.id, email: payment.email })
         }
         selection={{
           selectedKeys,
-          disabled: readOnly,
           selectAllLabel: t('componentCatalog.tables.selectAll'),
           rowLabel: (payment) => t('componentCatalog.tables.selectRow', { email: payment.email }),
           onSelectRow: (payment, selected) => {
-            if (readOnly) return;
             setSelectedKeys((current) =>
               selected
                 ? current.includes(payment.id)
@@ -193,7 +188,6 @@ export function TableExamples({
             );
           },
           onSelectAll: (rows, selected) => {
-            if (readOnly) return;
             const visibleKeys = rows.map((row) => row.id);
             setSelectedKeys((current) => {
               const hiddenKeys = current.filter((id) => !visibleKeys.includes(id));
@@ -218,7 +212,7 @@ export function TableExamples({
         testID="component-table"
         renderActions={(payment) => (
           <DropdownMenu
-            isPresented={!readOnly && popoverId === payment.id}
+            isPresented={popoverId === payment.id}
             onIsPresentedChange={(open) =>
               setPopoverId((current) =>
                 open ? payment.id : current === payment.id ? null : current,
@@ -259,7 +253,6 @@ export function TableExamples({
               },
             ]}
             onSelect={(id) => {
-              if (readOnly) return;
               if (id === 'details') {
                 openDetails(payment);
                 return;
@@ -273,7 +266,6 @@ export function TableExamples({
                 color={colors.tableText}
                 contentColor={colors.tableText}
                 contentPadding={0}
-                disabled={readOnly}
                 accessibilityLabel={t('componentCatalog.tables.actionsFor', {
                   email: payment.email,
                 })}
@@ -296,7 +288,7 @@ export function TableExamples({
         <ButtonContent
           variant="tertiary"
           label={t('componentCatalog.tables.clearSelection')}
-          disabled={readOnly || selectedKeys.length === 0}
+          disabled={selectedKeys.length === 0}
           onPress={() => setSelectedKeys([])}
           testID="component-table-clear-selection"
         />
@@ -315,7 +307,6 @@ export function TableExamples({
           variant="secondary"
           label={t('componentCatalog.tables.reset')}
           fullWidth
-          disabled={readOnly}
           onPress={() => {
             setPayments(initialPayments);
             setSearch('');

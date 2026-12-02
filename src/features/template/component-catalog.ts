@@ -82,9 +82,6 @@ export const componentCategories = [
 
 export type ComponentCategoryId = (typeof componentCategories)[number]['id'];
 export type ComponentId = (typeof componentCategories)[number]['components'][number];
-export const componentIds = componentCategories.flatMap<ComponentId>(
-  ({ components }) => components,
-);
 
 const genericIcon: IconName = { ios: 'square.grid.2x2', android: 'widgets' };
 const icons: Partial<Record<ComponentId, IconName>> = {
@@ -118,7 +115,7 @@ export const componentCatalog = componentCategories.flatMap(({ id: category, com
 );
 
 export function isComponentId(value: string | undefined): value is ComponentId {
-  return componentIds.some((id) => id === value);
+  return componentCatalog.some(({ id }) => id === value);
 }
 
 /** Dedicated flows use their own routes; ordinary examples use the dynamic route. */
