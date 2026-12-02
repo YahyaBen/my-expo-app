@@ -21,6 +21,7 @@ import {
   type ChartBounds,
   type PieSliceData,
 } from 'victory-native';
+import { PanZoomChart, PressTrackingChart } from './gesture-charts';
 import type { ChartDatum, ChartKind, ChartStyleOptions } from './chart-model';
 
 export const CHART_HEIGHT = 260;
@@ -96,12 +97,14 @@ export function ChartPreview({
   };
   const format = (value: number) => value.toLocaleString(locale, { maximumFractionDigits: 1 });
 
-  function values({
-    points,
-    chartBounds,
-    xScale,
-    yScale,
-  }: CartesianChartRenderArg<ChartDatum, ValueKey>) {
+  function values(
+    source: CartesianChartRenderArg<ChartDatum, 'primary'>['points']['primary'],
+    {
+      chartBounds,
+      xScale,
+      yScale,
+    }: Pick<CartesianChartRenderArg<ChartDatum, 'primary'>, 'chartBounds' | 'xScale' | 'yScale'>,
+  ) {
     const numericValues = data.map((datum) =>
       stacked
         ? datum.primary + datum.secondary + datum.tertiary
@@ -115,7 +118,6 @@ export function ChartPreview({
     // Match Victory's first bar center: three series, with 12% within-group padding.
     const groupWidth = (options.barWidth * span) / Math.max(1, data.length);
     const primaryOffset = kind.includes('grouped') ? -groupWidth / 2 + (0.88 * groupWidth) / 6 : 0;
-    const source = kind === 'candlestick' ? points.close : points.primary;
     const positions = source.map((point, index) => ({
       x:
         horizontal && stacked
@@ -346,6 +348,26 @@ export function ChartPreview({
     }
   }
 
+  const interactive = kind === 'pan-zoom' || kind === 'press-tracking';
+  const axisDomain: [number, number] = [0, maximum * 1.1];
+  const cartesianProps = {
+    data,
+    xKey: 'x' as const,
+    explicitSize: size,
+    padding: 12,
+    domain: horizontal ? { x: axisDomain } : { y: axisDomain },
+    domainPadding: horizontal ? { top: 10, bottom: 10 } : { left: 12, right: 12 },
+    xAxis: {
+      ...axes,
+      tickValues: horizontal ? undefined : data.map((sample) => sample.x),
+      formatXLabel: format,
+      title: options.showAxes ? { text: 'X' } : undefined,
+    },
+    yAxis: [{ ...axes, formatYLabel: format, title: options.showAxes ? { text: 'Y' } : undefined }],
+    frame: { lineColor: gridColor, lineWidth: options.showAxes ? 0.5 : 0 },
+  };
+  const GestureChart = kind === 'pan-zoom' ? PanZoomChart : PressTrackingChart;
+
   return (
     <View
       accessible
@@ -355,7 +377,7 @@ export function ChartPreview({
       style={size}
     >
       <View
-        pointerEvents="none"
+        pointerEvents={interactive ? 'auto' : 'none'}
         accessible={false}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
@@ -392,35 +414,43 @@ export function ChartPreview({
               )}
             </Pie.Chart>
           </PolarChart>
+        ) : interactive ? (
+          <GestureChart {...cartesianProps} palette={palette}>
+            {(args) => (
+              <>
+                <Group opacity={options.opacity}>
+                  <Line
+                    points={args.points.primary}
+                    color={palette[0]}
+                    curveType={options.curve}
+                    strokeWidth={options.strokeWidth}
+                    animate={animation}
+                  />
+                  {options.showPoints ? (
+                    <Scatter
+                      points={args.points.primary}
+                      color={palette[0]}
+                      radius={options.strokeWidth + 2}
+                      animate={animation}
+                    />
+                  ) : null}
+                </Group>
+                {options.showValues ? values(args.points.primary, args) : null}
+              </>
+            )}
+          </GestureChart>
         ) : (
           <CartesianChart
-            data={data}
-            xKey="x"
+            {...cartesianProps}
             yKeys={valueKeys}
             orientation={horizontal ? 'horizontal' : 'vertical'}
-            explicitSize={size}
-            padding={12}
-            domain={horizontal ? { x: [0, maximum * 1.1] } : { y: [0, maximum * 1.1] }}
-            domainPadding={horizontal ? { top: 10, bottom: 10 } : { left: 12, right: 12 }}
-            xAxis={{
-              ...axes,
-              tickValues: horizontal ? undefined : data.map((sample) => sample.x),
-              formatXLabel: format,
-              title: options.showAxes ? { text: 'X' } : undefined,
-            }}
-            yAxis={[
-              {
-                ...axes,
-                formatYLabel: format,
-                title: options.showAxes ? { text: 'Y' } : undefined,
-              },
-            ]}
-            frame={{ lineColor: gridColor, lineWidth: options.showAxes ? 0.5 : 0 }}
           >
             {(args) => (
               <>
                 <Group opacity={options.opacity}>{marks(args)}</Group>
-                {options.showValues ? values(args) : null}
+                {options.showValues
+                  ? values(kind === 'candlestick' ? args.points.close : args.points.primary, args)
+                  : null}
               </>
             )}
           </CartesianChart>

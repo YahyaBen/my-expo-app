@@ -904,7 +904,7 @@
     "negative": "Düşüş",
     "neutral": "Değişmedi",
     "title": "Grafik galerisi",
-    "intro": "15 grafik çeşidini keşfedin. Sonuçları karşılaştırmak için örnek verileri ve stili değiştirin.",
+    "intro": "17 grafik çeşidini keşfedin. Sonuçları karşılaştırmak için örnek verileri ve stili değiştirin.",
     "sampleData": "Örnek veriler",
     "customize": "Grafikleri özelleştir",
     "dataControls": "Veri değişkenleri",
@@ -954,6 +954,8 @@
     "tertiaryValue": "Üçüncül",
     "empty": "Grafik verisi yok",
     "kinds": {
+      "pan-zoom": "Kaydırma ve yakınlaştırma",
+      "press-tracking": "Dokunma takibi",
       "line": "Çizgi",
       "multi-line": "Çoklu çizgi",
       "area": "Alan",
@@ -971,6 +973,8 @@
       "donut": "Halka"
     },
     "descriptions": {
+      "pan-zoom": "Grafiği sağa veya sola sürükleyin. Yakınlaştırmak ya da uzaklaştırmak için iki parmağınızı açıp kapatın.",
+      "press-tracking": "Bir veya iki parmağınızla grafiğe basılı tutun, ardından en yakın veri noktalarını vurgulamak için parmaklarınızı kaydırın.",
       "line": "Örnekler arasındaki değişimleri izleyin.",
       "multi-line": "Üç seriyi aynı ölçekte karşılaştırın.",
       "area": "Bir serinin altındaki alanı doldurun.",

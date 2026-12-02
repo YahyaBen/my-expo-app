@@ -904,7 +904,7 @@
     "negative": "下跌",
     "neutral": "持平",
     "title": "图表库",
-    "intro": "探索 15 种图表。更改示例数据和样式，比较呈现效果。",
+    "intro": "探索 17 种图表。更改示例数据和样式，比较呈现效果。",
     "sampleData": "示例数据",
     "customize": "自定义图表",
     "dataControls": "数据变量",
@@ -954,6 +954,8 @@
     "tertiaryValue": "第三系列",
     "empty": "暂无图表样本",
     "kinds": {
+      "pan-zoom": "平移与缩放",
+      "press-tracking": "触点跟踪",
       "line": "折线图",
       "multi-line": "多折线图",
       "area": "面积图",
@@ -971,6 +973,8 @@
       "donut": "圆环图"
     },
     "descriptions": {
+      "pan-zoom": "左右拖动以平移图表，双指捏合或张开以缩放。",
+      "press-tracking": "用一根或两根手指长按后滑动，即可高亮显示离各触点最近的数据点。",
       "line": "查看各样本之间的变化。",
       "multi-line": "在同一刻度上比较三个系列。",
       "area": "填充系列曲线下方的区域。",

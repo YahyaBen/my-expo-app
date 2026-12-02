@@ -1,5 +1,7 @@
 export const chartKinds = [
   'line',
+  'pan-zoom',
+  'press-tracking',
   'multi-line',
   'area',
   'stacked-area',

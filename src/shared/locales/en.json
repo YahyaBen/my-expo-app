@@ -904,7 +904,7 @@
     "negative": "Falling",
     "neutral": "Unchanged",
     "title": "Chart gallery",
-    "intro": "Explore 15 chart variations. Change the sample data and styling to compare the results.",
+    "intro": "Explore 17 chart variations. Change the sample data and styling to compare the results.",
     "sampleData": "Sample data",
     "customize": "Customize charts",
     "dataControls": "Data variables",
@@ -954,6 +954,8 @@
     "tertiaryValue": "Tertiary",
     "empty": "No chart samples",
     "kinds": {
+      "pan-zoom": "Pan and zoom",
+      "press-tracking": "Touch tracking",
       "line": "Line",
       "multi-line": "Multiple lines",
       "area": "Area",
@@ -971,6 +973,8 @@
       "donut": "Donut"
     },
     "descriptions": {
+      "pan-zoom": "Drag left or right to pan. Pinch to zoom.",
+      "press-tracking": "Touch and hold with one or two fingers, then slide to highlight the nearest samples.",
       "line": "Follow changes across samples.",
       "multi-line": "Compare three series on the same scale.",
       "area": "Fill the space beneath a series.",

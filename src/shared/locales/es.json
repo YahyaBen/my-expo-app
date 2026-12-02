@@ -904,7 +904,7 @@
     "negative": "A la baja",
     "neutral": "Sin cambios",
     "title": "Galería de gráficos",
-    "intro": "Explora 15 variantes de gráficos. Cambia los datos de ejemplo y el estilo para comparar los resultados.",
+    "intro": "Explora 17 variantes de gráficos. Cambia los datos de ejemplo y el estilo para comparar los resultados.",
     "sampleData": "Datos de ejemplo",
     "customize": "Personalizar gráficos",
     "dataControls": "Variables de datos",
@@ -954,6 +954,8 @@
     "tertiaryValue": "Terciaria",
     "empty": "No hay muestras para el gráfico",
     "kinds": {
+      "pan-zoom": "Desplazamiento y zoom",
+      "press-tracking": "Seguimiento táctil",
       "line": "Línea",
       "multi-line": "Líneas múltiples",
       "area": "Área",
@@ -971,6 +973,8 @@
       "donut": "Anillo"
     },
     "descriptions": {
+      "pan-zoom": "Arrastra el gráfico hacia la izquierda o la derecha. Junta o separa dos dedos para ajustar el zoom.",
+      "press-tracking": "Mantén uno o dos dedos sobre el gráfico y deslízalos para resaltar los puntos más cercanos.",
       "line": "Sigue los cambios entre las muestras.",
       "multi-line": "Compara tres series en la misma escala.",
       "area": "Rellena el espacio bajo una serie.",

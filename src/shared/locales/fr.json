@@ -904,7 +904,7 @@
     "negative": "Baisse",
     "neutral": "Stable",
     "title": "Galerie de graphiques",
-    "intro": "Explorez 15 variantes de graphiques. Modifiez les données et le style pour comparer les résultats.",
+    "intro": "Explorez 17 variantes de graphiques. Modifiez les données et le style pour comparer les résultats.",
     "sampleData": "Données de démonstration",
     "customize": "Personnaliser les graphiques",
     "dataControls": "Variables des données",
@@ -954,6 +954,8 @@
     "tertiaryValue": "Tertiaire",
     "empty": "Aucun échantillon à afficher",
     "kinds": {
+      "pan-zoom": "Déplacement et zoom",
+      "press-tracking": "Suivi tactile",
       "line": "Courbe",
       "multi-line": "Courbes multiples",
       "area": "Aire",
@@ -971,6 +973,8 @@
       "donut": "Anneau"
     },
     "descriptions": {
+      "pan-zoom": "Faites glisser le graphique vers la gauche ou la droite. Pincez ou écartez deux doigts pour zoomer.",
+      "press-tracking": "Maintenez un ou deux doigts sur le graphique, puis faites-les glisser pour marquer les points les plus proches.",
       "line": "Suivez les variations entre les échantillons.",
       "multi-line": "Comparez trois séries sur une même échelle.",
       "area": "Remplissez l’espace sous une série.",
