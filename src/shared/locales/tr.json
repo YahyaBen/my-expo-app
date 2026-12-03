@@ -895,6 +895,8 @@
     }
   },
   "charts": {
+    "interactiveTitle": "Etkileşimli grafik",
+    "interactiveHint": "Grafiği hareket ettirmek için yatay olarak sürükleyin. Yakınlaştırmak veya uzaklaştırmak için iki parmağınızı açıp kapatın. Bir örneği incelemek için basılı tutup parmağınızı kaydırın.",
     "showValues": "Grafiklerin içinde değerleri göster",
     "open": "Açılış",
     "close": "Kapanış",

@@ -1,8 +1,9 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useIsFocused } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { View, useWindowDimensions } from 'react-native';
 import {
+  ButtonContent,
   Collapsible,
   Column,
   List,
@@ -74,6 +75,12 @@ function ChartGallery() {
     <List testID="charts-gallery">
       <PageSection style={{ paddingTop: headerInset + spacing.lg }}>
         <Text>{t('charts.intro')}</Text>
+        <ButtonContent
+          variant="secondary"
+          label={t('charts.interactiveTitle')}
+          onPress={() => router.push('/interactive-chart')}
+          testID="open-interactive-chart"
+        />
         <Text variant="caption" tone="muted">
           {`${t('charts.sampleData')} · ${t('charts.pointCountValue', { count: data.length })}`}
         </Text>
@@ -182,6 +189,8 @@ function ChartCard({
               gridColor={colors.border ?? '#E5E5E5'}
               backgroundColor={colors.surface ?? (scheme === 'dark' ? '#171717' : '#FFFFFF')}
               locale={i18n.resolvedLanguage ?? 'en'}
+              sampleLabel={t('charts.sample')}
+              valueLabel={t('charts.value')}
               accessibilityLabel={t('charts.accessibility', {
                 chart: title,
                 count: data.length,

@@ -895,6 +895,8 @@
     }
   },
   "charts": {
+    "interactiveTitle": "Interactive chart",
+    "interactiveHint": "Drag horizontally to pan, pinch to zoom, or hold and slide to inspect a sample.",
     "showValues": "Show values inside charts",
     "open": "Open",
     "close": "Close",

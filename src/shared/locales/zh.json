@@ -895,6 +895,8 @@
     }
   },
   "charts": {
+    "interactiveTitle": "交互式图表",
+    "interactiveHint": "左右拖动以平移图表，双指捏合或张开以缩放。长按并滑动可查看样本值。",
     "showValues": "在图表中显示数值",
     "open": "开盘",
     "close": "收盘",

@@ -38,6 +38,8 @@ type ChartPreviewProps = {
   gridColor: string;
   accessibilityLabel: string;
   locale: string;
+  sampleLabel: string;
+  valueLabel: string;
   backgroundColor: string;
 };
 
@@ -53,6 +55,8 @@ export function ChartPreview({
   gridColor,
   accessibilityLabel,
   locale,
+  sampleLabel,
+  valueLabel,
   backgroundColor,
 }: Readonly<ChartPreviewProps>) {
   const { fontScale } = useWindowDimensions();
@@ -361,9 +365,19 @@ export function ChartPreview({
       ...axes,
       tickValues: horizontal ? undefined : data.map((sample) => sample.x),
       formatXLabel: format,
-      title: options.showAxes ? { text: 'X' } : undefined,
+      title: options.showAxes
+        ? { text: `X · ${horizontal ? valueLabel : sampleLabel}` }
+        : undefined,
     },
-    yAxis: [{ ...axes, formatYLabel: format, title: options.showAxes ? { text: 'Y' } : undefined }],
+    yAxis: [
+      {
+        ...axes,
+        formatYLabel: format,
+        title: options.showAxes
+          ? { text: `Y · ${horizontal ? sampleLabel : valueLabel}` }
+          : undefined,
+      },
+    ],
     frame: { lineColor: gridColor, lineWidth: options.showAxes ? 0.5 : 0 },
   };
   const GestureChart = kind === 'pan-zoom' ? PanZoomChart : PressTrackingChart;
@@ -371,6 +385,8 @@ export function ChartPreview({
   return (
     <View
       accessible
+      // Android RNHostView forwards touches to hosted charts with a native clickable target.
+      focusable={interactive}
       accessibilityRole="image"
       accessibilityLabel={accessibilityLabel}
       testID={`chart-preview-${kind}`}
@@ -415,7 +431,13 @@ export function ChartPreview({
             </Pie.Chart>
           </PolarChart>
         ) : interactive ? (
-          <GestureChart {...cartesianProps} palette={palette}>
+          <GestureChart
+            {...cartesianProps}
+            palette={palette}
+            locale={locale}
+            readoutFont={font}
+            readoutBackground={backgroundColor}
+          >
             {(args) => (
               <>
                 <Group opacity={options.opacity}>

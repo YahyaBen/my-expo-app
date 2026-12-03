@@ -895,6 +895,8 @@
     }
   },
   "charts": {
+    "interactiveTitle": "Graphique interactif",
+    "interactiveHint": "Faites glisser le graphique horizontalement pour le déplacer. Pincez ou écartez deux doigts pour zoomer. Appuyez longuement puis faites glisser le doigt pour examiner un échantillon.",
     "showValues": "Afficher les valeurs dans les graphiques",
     "open": "Ouverture",
     "close": "Clôture",

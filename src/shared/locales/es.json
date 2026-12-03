@@ -895,6 +895,8 @@
     }
   },
   "charts": {
+    "interactiveTitle": "Gráfico interactivo",
+    "interactiveHint": "Arrastra horizontalmente para desplazarte y junta o separa dos dedos para ajustar el zoom. Mantén pulsado y desliza el dedo para ver una muestra.",
     "showValues": "Mostrar valores dentro de los gráficos",
     "open": "Apertura",
     "close": "Cierre",
