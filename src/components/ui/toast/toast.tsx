@@ -47,51 +47,58 @@ export function Toast({ variant, title, message, onDismiss }: Readonly<ToastProp
         alignItems: 'center',
       }}
     >
-      <UniversalHost ignoreSafeArea="all" style={{ maxWidth: 440 }}>
-        <Row
-          alignment="center"
-          spacing={spacing.md}
-          modifiers={nativeFillWidth}
-          style={{
-            backgroundColor: colors.surfaceRaised ?? fallback.surfaceRaised,
-            borderColor: colors.border ?? fallback.border,
-            borderWidth: 1,
-            borderRadius: radii.card,
-            paddingLeft: spacing.md,
-            paddingRight: spacing.xs,
-            paddingVertical: spacing.sm,
-          }}
-          testID={`toast-${variant}`}
-        >
+      <View
+        style={{
+          width: '100%',
+          maxWidth: 440,
+          backgroundColor: colors.surfaceRaised ?? fallback.surfaceRaised,
+          borderColor: colors.border ?? fallback.border,
+          borderWidth: 1,
+          borderRadius: radii.card,
+        }}
+      >
+        <UniversalHost ignoreSafeArea="all">
           <Row
+            alignment="center"
+            spacing={spacing.md}
+            modifiers={nativeFillWidth}
             style={{
-              borderRadius: radii.control,
-              backgroundColor: colors[container] ?? fallback[container],
-              padding: spacing.sm,
+              paddingLeft: spacing.md,
+              paddingRight: spacing.xs,
+              paddingVertical: spacing.sm,
             }}
+            testID={`toast-${variant}`}
           >
-            <Icon name={icons[variant]} color={colors[variant] ?? fallback[variant]} size={20} />
+            <Row
+              style={{
+                borderRadius: radii.control,
+                backgroundColor: colors[container] ?? fallback[container],
+                padding: spacing.sm,
+              }}
+            >
+              <Icon name={icons[variant]} color={colors[variant] ?? fallback[variant]} size={20} />
+            </Row>
+            <Column spacing={spacing.xs} modifiers={nativeRowWeight}>
+              <UniversalTextContent variant="label">{title}</UniversalTextContent>
+              {message ? (
+                <UniversalTextContent variant="caption" tone="muted">
+                  {message}
+                </UniversalTextContent>
+              ) : null}
+            </Column>
+            <ButtonContent
+              accessibilityLabel={t('common.close')}
+              circular
+              onPress={onDismiss}
+              size="sm"
+              testID="toast-dismiss"
+              variant="tertiary"
+            >
+              <Icon name={closeIcon} size={16} />
+            </ButtonContent>
           </Row>
-          <Column spacing={spacing.xs} modifiers={nativeRowWeight}>
-            <UniversalTextContent variant="label">{title}</UniversalTextContent>
-            {message ? (
-              <UniversalTextContent variant="caption" tone="muted">
-                {message}
-              </UniversalTextContent>
-            ) : null}
-          </Column>
-          <ButtonContent
-            accessibilityLabel={t('common.close')}
-            circular
-            onPress={onDismiss}
-            size="sm"
-            testID="toast-dismiss"
-            variant="tertiary"
-          >
-            <Icon name={closeIcon} size={16} />
-          </ButtonContent>
-        </Row>
-      </UniversalHost>
+        </UniversalHost>
+      </View>
     </View>
   );
 }

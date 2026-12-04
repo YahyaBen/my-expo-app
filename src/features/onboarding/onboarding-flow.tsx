@@ -156,11 +156,10 @@ export function OnboardingFlow({
             modifiers={nativeFillWidth}
             style={{ paddingVertical: 20 }}
           >
-            <Column
+            <Row
               spacing={0}
               alignment="center"
               style={{
-                width: '100%',
                 height: artworkHeight,
                 borderRadius: 28,
                 backgroundColor: surface,
@@ -198,7 +197,7 @@ export function OnboardingFlow({
                 <Spacer flexible />
               </Column>
               <Spacer flexible />
-            </Column>
+            </Row>
             <Column spacing={10} modifiers={nativeFillWidth}>
               <Text
                 variant={sheet ? 'title' : 'heading'}

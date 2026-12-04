@@ -1,13 +1,14 @@
 import { Column, Row, Spacer } from '@expo/ui';
 import { useRef, useState } from 'react';
-import { useWindowDimensions } from 'react-native';
+import { Platform, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radii, spacing } from '@/constants/layout';
-import { useThemeColors } from '@/hooks/use-theme';
+import { useAppTheme } from '@/hooks/use-theme';
 import { ButtonContent } from '../button/button';
 import { Collapsible } from '../collapsible/collapsible';
 import { useHostColorScheme } from '../host/universal-host';
 import { nativeFillWidth } from '../native/native-fill-width';
+import { useNativeTextStyle } from '../text/text-native';
 import { UniversalTextContent as Text } from '../text/universal-text';
 import { Popover, type PopoverProps } from './popover';
 
@@ -90,7 +91,14 @@ function DropdownMenuContent({
   testID,
 }: Readonly<Pick<DropdownMenuProps, 'isPresented' | 'sections' | 'onSelect' | 'testID'>>) {
   const scheme = useHostColorScheme();
-  const colors = useThemeColors(scheme);
+  const { colors, design } = useAppTheme(scheme);
+  const isIOS = Platform.OS === 'ios';
+  const groupLabelStyle = useNativeTextStyle(
+    isIOS
+      ? { ...design.typography.label, fontWeight: '400', color: colors.text }
+      : { color: colors.text },
+    isIOS,
+  );
   const [expandedId, setExpandedId] = useState<string>();
   const selectionRequested = useRef(false);
   const divider = colors.divider ?? (scheme === 'dark' ? '#FFFFFF26' : '#00000026');
@@ -148,7 +156,9 @@ function DropdownMenuContent({
           )}
           {section.label && (
             <Text
-              variant="label"
+              variant={isIOS ? 'caption' : 'label'}
+              fontWeight={isIOS ? '500' : undefined}
+              tone={isIOS ? 'muted' : 'default'}
               style={{ paddingHorizontal: spacing.md, paddingVertical: spacing.sm }}
             >
               {section.label}
@@ -159,12 +169,15 @@ function DropdownMenuContent({
               <Column
                 key={item.id}
                 modifiers={nativeFillWidth}
-                style={{ paddingHorizontal: spacing.xs }}
+                style={{
+                  paddingHorizontal: isIOS ? spacing.md : spacing.xs,
+                  paddingVertical: isIOS ? spacing.sm : 0,
+                }}
                 testID={actionTestID(item)}
               >
                 <Collapsible
                   label={item.label}
-                  labelStyle={{ color: colors.text }}
+                  labelStyle={groupLabelStyle}
                   isOpen={expandedId === item.id}
                   onOpenChange={(open) => {
                     if (!isPresented || selectionRequested.current) return;

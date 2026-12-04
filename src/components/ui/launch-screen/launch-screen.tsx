@@ -3,7 +3,6 @@ import { useThemeColors } from '@/hooks/use-theme';
 import { Column, RNHostView } from '@expo/ui';
 import Constants from 'expo-constants';
 import { Image } from 'expo-image';
-import { version as expoVersion } from 'expo/package.json';
 import LottieView from 'lottie-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,6 +24,7 @@ import { getBrandLaunchArtwork } from '@/config/brand-assets';
 import { useAppActive, useAppReducedMotion, useMotionEnabled } from '@/hooks/use-motion-enabled';
 import { UniversalHost } from '../host/universal-host';
 import { LoadingScreen } from '../loading/loading-state';
+import { nativeFillWidthCenter } from '../native/native-fill-width';
 import { UniversalText } from '../text/universal-text';
 import { LaunchWave, LAUNCH_WAVE_HEIGHT as WAVE_HEIGHT } from './launch-wave';
 
@@ -246,10 +246,11 @@ function BrandedLaunchScreen({ exiting, onReady, onExitComplete }: Readonly<Laun
               colorScheme={scheme}
               variant="caption"
               tone="muted"
+              modifiers={nativeFillWidthCenter}
               textStyle={{ textAlign: 'center' }}
               testID="app-brand-version"
             >
-              {`${t('common.appVersion', { version })}\nExpo ${expoVersion}`}
+              {t('common.appVersion', { version })}
             </UniversalText>
           </View>
         ) : null}

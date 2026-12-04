@@ -10,7 +10,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { useHostColorScheme } from '../host/universal-host';
 import { Icon, type IconProps } from '../icon/icon';
-import { nativeFillWidth, nativeRowWeight } from '../native/native-fill-width';
+import { nativeFillWidth } from '../native/native-fill-width';
 import { UniversalTextContent as Text } from '../text/universal-text';
 import {
   inputAccessibilityModifiers,
@@ -205,7 +205,6 @@ export function TextInput({
           ) : null}
           <Text
             variant="caption"
-            modifiers={nativeRowWeight}
             testID={inputProps.testID ? `${inputProps.testID}-helper` : undefined}
             textStyle={{ color: semanticColor ?? colors.muted }}
           >
